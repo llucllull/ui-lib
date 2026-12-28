@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.41.0] - 2026-12-28
+
+### Added
+
+- `lib-bento-grid`: stat cards in four tones and three sizes (`regular`, `wide`, `tall`), numbers count up on view, optional button
+- `lib-image-block`: asymmetric mosaic mixing big-number cards and image cards; fixed composition for the first six items
+- `lib-showcase-grid`: projects in alternating 7 + 5 columns with a staggered offset; the whole card is clickable
+- `lib-image-scroll`: step list with a sticky image that switches as each step crosses the middle of the screen; inline images on mobile
+- `lib-partners-section`: partner logos as a ruled grid or a marquee (pauses on hover, static with reduced motion), greyscale until hover
+- `lib-caos-scroll`: central headline with up to ten scattered images drifting at different speeds on scroll
+- `countUp` directive and `parseCountUp`: counts from 0 to the number in a text when it enters the viewport; final value kept in `aria-label`
+- mappers `bento-grid`, `image-block`, `showcase-grid`, `image-scroll`, `partners-section` and `caos-scroll`
+- storybook: fictional partner logos (`partnerLogos` mock)
+
 ## [0.40.0] - 2026-12-28
 
 ### Added

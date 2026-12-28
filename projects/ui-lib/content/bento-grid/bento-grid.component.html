@@ -1,0 +1,20 @@
+<section class="bento col-span-full">
+  @if (title) {
+    <h2 class="bento__title">{{ title }}</h2>
+  }
+  @if (items?.length) {
+    <ul class="bento__grid">
+      @for (item of items; track $index) {
+        <li class="bento__card" [attr.data-tone]="item.tone || 'surface'" [attr.data-size]="item.size || 'regular'">
+          <p class="bento__value" [countUp]="item.value"></p>
+          @if (item.text) {
+            <p class="bento__text">{{ item.text }}</p>
+          }
+          @if (item.button?.url) {
+            <a class="bento__button" [href]="item.button!.url" [linkType]="item.button!.linkType">{{ item.button!.label }}</a>
+          }
+        </li>
+      }
+    </ul>
+  }
+</section>

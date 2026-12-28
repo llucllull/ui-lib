@@ -1,0 +1,43 @@
+<section class="showcase col-span-full">
+  @if (title || button) {
+    <header class="showcase__head">
+      @if (title) {
+        <h2 class="showcase__title">{{ title }}</h2>
+      }
+      @if (button?.url) {
+        <a class="btn-link showcase__more" [href]="button!.url" [linkType]="button!.linkType">{{ button!.label }}</a>
+      }
+    </header>
+  }
+
+  @if (items?.length) {
+    <ul class="showcase__grid">
+      @for (item of items; track item.title) {
+        <li class="showcase__item">
+          <div class="showcase__media">
+            @if (item.image.publicId) {
+              <ui-image [publicId]="item.image.publicId"></ui-image>
+            } @else {
+              <img [src]="item.image.url" [alt]="item.image.alt" loading="lazy" />
+            }
+          </div>
+          <div class="showcase__info">
+            <h3 class="showcase__name">
+              @if (item.link?.url) {
+                <a [href]="item.link!.url" [linkType]="item.link!.linkType">{{ item.title }}</a>
+              } @else {
+                {{ item.title }}
+              }
+            </h3>
+            @if (item.meta) {
+              <span class="showcase__meta">{{ item.meta }}</span>
+            }
+          </div>
+          @if (item.text) {
+            <p class="showcase__text">{{ item.text }}</p>
+          }
+        </li>
+      }
+    </ul>
+  }
+</section>

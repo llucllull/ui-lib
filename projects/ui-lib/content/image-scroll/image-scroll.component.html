@@ -1,0 +1,48 @@
+<section class="image-scroll main-grid col-span-full">
+  <div class="image-scroll__copy col-span-full md:col-span-5">
+    @if (title) {
+      <h2 class="image-scroll__title">{{ title }}</h2>
+    }
+    @if (intro) {
+      <p class="image-scroll__intro">{{ intro }}</p>
+    }
+
+    @if (items?.length) {
+      <ol class="image-scroll__steps">
+        @for (item of items; track item.title; let i = $index) {
+          <li #step class="image-scroll__step" [class.is-active]="active() === i" [attr.data-index]="i" [attr.aria-current]="active() === i ? 'step' : null">
+            <h3 class="image-scroll__step-title">{{ item.title }}</h3>
+            @if (item.text) {
+              <p class="image-scroll__step-text">{{ item.text }}</p>
+            }
+            @if (item.image) {
+              <div class="image-scroll__inline">
+                @if (item.image.publicId) {
+                  <ui-image [publicId]="item.image.publicId"></ui-image>
+                } @else {
+                  <img [src]="item.image.url" [alt]="item.image.alt" loading="lazy" />
+                }
+              </div>
+            }
+          </li>
+        }
+      </ol>
+    }
+  </div>
+
+  <div class="image-scroll__stage col-span-full md:col-span-6 md:col-start-7" aria-hidden="true">
+    <div class="image-scroll__frame">
+      @for (item of items; track item.title; let i = $index) {
+        @if (item.image) {
+          <div class="image-scroll__slide" [class.is-active]="active() === i">
+            @if (item.image.publicId) {
+              <ui-image [publicId]="item.image.publicId"></ui-image>
+            } @else {
+              <img [src]="item.image.url" alt="" loading="lazy" />
+            }
+          </div>
+        }
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,62 @@
+<section class="partners col-span-full" [class.is-marquee]="variant === 'marquee'" [class.invert-on-dark]="invertOnDark">
+  @if (title || text) {
+    <header class="partners__head">
+      @if (title) {
+        <h2 class="partners__title">{{ title }}</h2>
+      }
+      @if (text) {
+        <p class="partners__text">{{ text }}</p>
+      }
+    </header>
+  }
+
+  <ng-template #logo let-partner>
+    @if (partner.image.publicId) {
+      <ui-image [publicId]="partner.image.publicId"></ui-image>
+    } @else {
+      <img [src]="partner.image.url" [alt]="partner.name" loading="lazy" />
+    }
+  </ng-template>
+
+  @if (partners?.length) {
+    @if (variant === 'marquee') {
+      <div class="partners__marquee">
+        <ul class="partners__track">
+          @for (partner of partners; track partner.name) {
+            <li class="partners__logo">
+              @if (partner.url) {
+                <a [href]="partner.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="partner.name">
+                  <ng-container *ngTemplateOutlet="logo; context: { $implicit: partner }"></ng-container>
+                </a>
+              } @else {
+                <ng-container *ngTemplateOutlet="logo; context: { $implicit: partner }"></ng-container>
+              }
+            </li>
+          }
+        </ul>
+        <!-- copia para que la cinta no tenga cortes; oculta a lectores y teclado -->
+        <ul class="partners__track is-copy" aria-hidden="true" inert>
+          @for (partner of partners; track partner.name) {
+            <li class="partners__logo">
+              <ng-container *ngTemplateOutlet="logo; context: { $implicit: partner }"></ng-container>
+            </li>
+          }
+        </ul>
+      </div>
+    } @else {
+      <ul class="partners__grid">
+        @for (partner of partners; track partner.name) {
+          <li class="partners__logo">
+            @if (partner.url) {
+              <a [href]="partner.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="partner.name">
+                <ng-container *ngTemplateOutlet="logo; context: { $implicit: partner }"></ng-container>
+              </a>
+            } @else {
+              <ng-container *ngTemplateOutlet="logo; context: { $implicit: partner }"></ng-container>
+            }
+          </li>
+        }
+      </ul>
+    }
+  }
+</section>

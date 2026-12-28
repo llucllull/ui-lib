@@ -220,3 +220,12 @@ export const headerPageFiller = `
   <section class="col-span-full" style="min-height: 80vh; background: var(--footer-bg); margin-inline: calc(-50vw + 50%);"></section>
   <section class="col-span-full" style="min-height: 80vh;"></section>
 `;
+
+/* -------------------------------------------------------------------------- */
+/*  Logos ficticios para secciones de clientes                                */
+/* -------------------------------------------------------------------------- */
+
+export const partnerLogos = ['Nord', 'Salina', 'Arcada', 'Pinar', 'Oleum', 'Brava', 'Tramun', 'Calma'].map((name, i) => ({
+    name,
+    image: image(`partner-${String(i + 1).padStart(2, '0')}.svg`, name, 200, 50),
+}));

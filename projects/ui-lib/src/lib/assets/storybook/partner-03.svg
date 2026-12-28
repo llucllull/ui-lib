@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50" width="200" height="50" role="img" aria-label="ARCADA">
+  <path d="M0 36 V22 a11 11 0 0 1 22 0 V36" fill="none" stroke="#1e2530" stroke-width="4"/>
+  <text x="32" y="35" font-family="Futura, 'Trebuchet MS', sans-serif" font-size="30" font-weight="600" letter-spacing="6" fill="#1e2530">ARCADA</text>
+</svg>

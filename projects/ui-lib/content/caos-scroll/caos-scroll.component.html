@@ -1,0 +1,36 @@
+<section #section class="caos col-span-full">
+  <ul class="caos__images" aria-hidden="true">
+    @for (image of visibleImages; track $index; let i = $index) {
+      <li
+        class="caos__image"
+        [style.--x]="slots[i].x + '%'"
+        [style.--y]="slots[i].y + '%'"
+        [style.--w]="slots[i].w + 'rem'"
+        [style.--mx]="slots[i].mx + '%'"
+        [style.--my]="slots[i].my + '%'"
+        [style.--speed]="slots[i].speed"
+      >
+        @if (image.publicId) {
+          <ui-image [publicId]="image.publicId"></ui-image>
+        } @else {
+          <img [src]="image.url" alt="" loading="lazy" />
+        }
+      </li>
+    }
+  </ul>
+
+  <div class="caos__content">
+    @if (title) {
+      <h2 class="caos__title">{{ title }}</h2>
+    }
+    @if (button?.url) {
+      <a class="caos__button" [href]="button!.url" [linkType]="button!.linkType">{{ button!.label }}</a>
+    }
+    @if (text) {
+      <p class="caos__text">{{ text }}</p>
+    }
+    @if (link?.url) {
+      <a class="btn-link caos__link" [href]="link!.url" [linkType]="link!.linkType">{{ link!.label }}</a>
+    }
+  </div>
+</section>
