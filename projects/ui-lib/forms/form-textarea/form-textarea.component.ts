@@ -6,6 +6,11 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
     standalone: true,
     templateUrl: './form-textarea.component.html',
     styleUrl: './form-textarea.component.scss',
+    host: {
+        // El id es del control nativo interno; si se queda también en el host
+        // hay ids duplicados y el <label for> apunta al elemento equivocado.
+        '[attr.id]': 'null',
+    },
     providers: [
         {
             provide: NG_VALUE_ACCESSOR,

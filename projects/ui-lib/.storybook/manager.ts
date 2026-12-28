@@ -4,9 +4,9 @@ import { create } from 'storybook/theming/create';
 addons.setConfig({
   theme: create({
     base: 'light',
-    brandTitle: 'Ui-Kit',
+    brandTitle: 'UI Kit · @lluc_llull/ui-lib',
     brandUrl: 'https://llucllull.dev',
-    // brandImage: 'https://ujpxanmobdxrwjsndrzq.supabase.co/storage/v1/object/public/branding/logos/logo-primary.svg',
-    brandTarget: '_self',
+    brandImage: '/assets/storybook/mark-dark.svg',
+    brandTarget: '_blank',
   }),
 });

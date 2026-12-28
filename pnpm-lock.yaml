@@ -66,9 +66,6 @@ importers:
       '@storybook/addon-docs':
         specifier: ^10.6.0
         version: 10.6.5(@types/react@18.3.30)(storybook@10.6.5(@types/react@18.3.30)(prettier@3.8.3)(react@19.2.7))
-      '@storybook/addon-onboarding':
-        specifier: ^10.6.0
-        version: 10.6.5(storybook@10.6.5(@types/react@18.3.30)(prettier@3.8.3)(react@19.2.7))
       '@storybook/angular-vite':
         specifier: ^10.6.0
         version: 10.6.5(56105cad35fbce05aa85e60705389142)
@@ -2091,11 +2088,6 @@ packages:
     peerDependenciesMeta:
       '@types/react':
         optional: true
-
-  '@storybook/addon-onboarding@10.6.5':
-    resolution: {integrity: sha512-mKuSyuCnZ4FG9lTeON9//UHBUFzSFezaVsWGFjdpuhM4MDIy0AvJBXTb4dHvr48QEqokFJCU4Tt8SOoyK69bwA==}
-    peerDependencies:
-      storybook: ^10.6.5
 
   '@storybook/angular-vite@10.6.5':
     resolution: {integrity: sha512-IvAE58+UEQrtSqgFRzaw7J6ny3BV+Sze73VpH1dl7JZYyejJiMIvo6QG+4r5efGYpthSaePRthsbV5WAVmricA==}
@@ -5490,10 +5482,6 @@ snapshots:
       '@types/react': 18.3.30
     transitivePeerDependencies:
       - '@types/react-dom'
-
-  '@storybook/addon-onboarding@10.6.5(storybook@10.6.5(@types/react@18.3.30)(prettier@3.8.3)(react@19.2.7))':
-    dependencies:
-      storybook: 10.6.5(@types/react@18.3.30)(prettier@3.8.3)(react@19.2.7)
 
   '@storybook/angular-vite@10.6.5(56105cad35fbce05aa85e60705389142)':
     dependencies:
