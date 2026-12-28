@@ -2,7 +2,7 @@ import type { StorybookConfig } from '@storybook/angular-vite';
 
 const config: StorybookConfig = {
     stories: ['../**/*.mdx', '../**/*.stories.@(js|jsx|mjs|ts|tsx)'],
-    addons: ['@storybook/addon-onboarding', '@storybook/addon-docs'],
+    addons: ['@storybook/addon-docs'],
     framework: {
         name: '@storybook/angular-vite',
         options: {},

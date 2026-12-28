@@ -1,5 +1,4 @@
 <!-- Fuente principal -->
-<link rel="icon" type="image/svg+xml" href="/assets/storybook/mark-dark.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
@@ -11,12 +10,7 @@
 <link rel="stylesheet" href="main.css" />
 
 <script>
-  document.title = 'Ui-Lib Components';
-
-  // Los temas de la lib viven bajo :root[data-theme=...] (main.css).
-  // Sin esto, ninguna variable (--content-bg, --text-primary, ...) resuelve en el preview.
-  document.documentElement.setAttribute(
-    'data-theme',
-    window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
-  );
+  // Valor inicial antes de que arranque Storybook (evita un parpadeo sin variables).
+  // Después lo controla el selector de tema del toolbar (preview.ts).
+  document.documentElement.setAttribute('data-theme', 'light');
 </script>

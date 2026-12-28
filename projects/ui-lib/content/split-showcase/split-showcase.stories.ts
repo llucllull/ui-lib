@@ -49,7 +49,7 @@ export const ExternalLink: Story = {
             'Una librería Angular con 35 componentes, Storybook, tests en Vitest y publicación automática en npm. La base visual que uso en mis proyectos.',
         metas: [
             { label: 'Categoría', value: 'Design system' },
-            { label: 'Paquete', value: '@lluc_llull/ui-lib · v0.37.3' },
+            { label: 'Paquete', value: '@lluc_llull/ui-lib' },
             { label: 'Año', value: '2026' },
         ],
         buttons: [

@@ -12,6 +12,11 @@ export interface UiLibSelectOptionI {
     standalone: true,
     templateUrl: './form-select.component.html',
     styleUrl: './form-select.component.scss',
+    host: {
+        // El id es del control nativo interno; si se queda también en el host
+        // hay ids duplicados y el <label for> apunta al elemento equivocado.
+        '[attr.id]': 'null',
+    },
     providers: [
         {
             provide: NG_VALUE_ACCESSOR,

@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introducción" />
+
+# UI Kit · `@lluc_llull/ui-lib`
+
+Librería de componentes Angular que uso como base visual en mis proyectos, entre ellos [llucllull.dev](https://llucllull.dev).
+Componentes standalone, theming claro/oscuro con variables CSS y entry points secundarios para importar solo lo que haces servir.
+
+- **Paquete:** [npmjs.com/package/@lluc_llull/ui-lib](https://www.npmjs.com/package/@lluc_llull/ui-lib)
+- **Stack:** Angular 22 · Storybook 10 · Vitest · ng-packagr · GitHub Actions
+
+## Instalación
+
+```bash
+pnpm add @lluc_llull/ui-lib
+```
+
+```ts
+import { HeroSectionComponent } from '@lluc_llull/ui-lib/content/hero-section';
+import { ContactFormComponent } from '@lluc_llull/ui-lib/forms/contact-form';
+```
+
+Los estilos globales (rejilla `main-grid`, tipografía y temas) vienen en `main.css`. El tema se activa con
+`<html data-theme="light | dark">`; aquí puedes cambiarlo desde el selector **Tema** de la barra superior.
+
+## Imágenes
+
+`ui-image` sirve las imágenes desde Cloudinary a partir de un `publicId`. Configura el cloud name una vez:
+
+```ts
+providers: [{ provide: CLOUDINARY_CLOUD_NAME, useValue: '<tu-cloud-name>' }];
+```
+
+Si una imagen no tiene `publicId`, los componentes pintan un `<img>` normal con su `url`.
+
+## Entry points
+
+| Entry point | Contenido |
+| --- | --- |
+| `content` | Héroes, bloques editoriales, mosaicos, previsualizadores |
+| `headers` · `footers` | Cabeceras (escritorio / móvil) y cinco tipos de footer |
+| `forms` | Campos con `ControlValueAccessor` y formulario de contacto |
+| `modals` | Menú móvil y selector de idioma |
+| `feedback` | Página 404 |
+| `effects` | Fondo dinámico (Three.js) |
+| `shared` | `ui-icon`, `ui-image` |
+| `theme` · `mapper` · `directives` · `utils` · `interfaces` · `enums` | Servicios, mapeo de datos de CMS y utilidades |

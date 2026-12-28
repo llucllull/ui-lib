@@ -8,6 +8,11 @@ export type UiLibInputType = 'text' | 'email' | 'tel' | 'url' | 'search' | 'pass
     standalone: true,
     templateUrl: './form-input.component.html',
     styleUrl: './form-input.component.scss',
+    host: {
+        // El id es del control nativo interno; si se queda también en el host
+        // hay ids duplicados y el <label for> apunta al elemento equivocado.
+        '[attr.id]': 'null',
+    },
     providers: [
         {
             provide: NG_VALUE_ACCESSOR,

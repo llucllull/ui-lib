@@ -151,3 +151,55 @@ export const socialItems: UiLibSocialItemsI[] = [
 ];
 
 export const homeLink: UiLibButtonI = internal('Inicio', '/es', 'home');
+
+/* -------------------------------------------------------------------------- */
+/*                                Idiomas y forms                             */
+/* -------------------------------------------------------------------------- */
+
+export const langItems = [
+    { id: 1, code: 'es', label: 'Español' },
+    { id: 2, code: 'ca', label: 'Català' },
+    { id: 3, code: 'en', label: 'English' },
+];
+
+export const selectOptions = [
+    { label: 'Desarrollo web', value: 'web' },
+    { label: 'Design system / librería de componentes', value: 'design-system' },
+    { label: 'Consultoría Angular', value: 'consulting' },
+    { label: 'Mantenimiento (sin plazas)', value: 'maintenance', disabled: true },
+];
+
+export const contactFormTexts = {
+    title: 'Cuéntame tu idea',
+    intro: 'Escríbeme y te responderé lo antes posible.',
+    requiredHint: 'Los campos con * son obligatorios.',
+    name: 'Nombre',
+    surname: 'Apellidos',
+    email: 'Email',
+    phone: 'Teléfono',
+    message: 'Mensaje',
+    namePlaceholder: 'Tu nombre',
+    surnamePlaceholder: 'Tus apellidos',
+    emailPlaceholder: 'nombre@ejemplo.com',
+    phonePlaceholder: '+34 600 000 000',
+    messagePlaceholder: '¿En qué puedo ayudarte?',
+    privacyTitle: 'Protección de datos:',
+    privacyResponsible: 'Responsable: Lluc Llull Galmés.',
+    privacyPurpose: 'Finalidad: atender y responder a las consultas recibidas.',
+    privacyLegalBasis: 'Legitimación: el consentimiento del usuario al enviar el formulario.',
+    privacyRecipients: 'Destinatarios: los datos no se compartirán con terceros.',
+    privacyRetention: 'Conservación: durante el tiempo necesario para atender la consulta.',
+    privacyRights: 'Derechos: acceso, rectificación, supresión, limitación, portabilidad y oposición.',
+    privacyLinkLead: 'Más información en la',
+    privacyLink: 'Política de privacidad',
+    privacyLinkTail: '.',
+    send: 'Enviar mensaje',
+    sending: 'Enviando…',
+    success: 'Mensaje enviado correctamente. Gracias por ponerte en contacto.',
+    error: 'No se ha podido enviar el mensaje. Inténtalo de nuevo más tarde.',
+    deliveryNotConfigured: 'El servicio de envío no está configurado todavía.',
+    requiredError: 'Este campo es obligatorio.',
+    emailError: 'Introduce un email válido.',
+    lengthError: 'El contenido supera la longitud permitida.',
+    invalidError: 'Revisa este campo.',
+};

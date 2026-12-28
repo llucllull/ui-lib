@@ -3,7 +3,7 @@ import { Meta, StoryObj, moduleMetadata } from '@storybook/angular-vite';
 import { DynamicBackgroundComponent } from './dynamic-background.component';
 
 const meta: Meta<DynamicBackgroundComponent> = {
-    title: 'Effects/Dynamic Background',
+    title: 'Effects/DynamicBackground',
     component: DynamicBackgroundComponent,
     decorators: [
         moduleMetadata({
