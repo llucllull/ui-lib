@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- `lib-cta-footer`: closing footer with a call to action, link columns and a full-width wordmark cropped by the bottom edge
+- `lib-header-centered`: navigation centred in a pill, with dropdowns for links that have `children`, a secondary link and a CTA
+- `lib-header-minimal`: brand and links only; a background and bottom rule appear on scroll
+- `lib-header-compact`: floating dark bar split into segments (menu, brand + badge + links, secondary action, highlighted CTA)
+- mappers `cta-footer`, `header-centered`, `header-minimal` and `header-compact`, plus `mapHeaderLinks` (accepts `navigation` or CMS `links` with `children`)
+- `ui-icon`: `menu`, `x`, `chevron-down`, `chevron-left`, `chevron-right`, `play`, `ticket` and `info`
+- stories, interaction tests and specs for the new components
+
+### Changed
+
+- storybook preview loads Bebas Neue and Inter, the fonts behind `--font-titles` and `--font-base`
+
 ## [0.37.6] - 2026-12-28
 
 ### Added

@@ -23,6 +23,11 @@ export * from './media-intro.mapper';
 export * from './columns-media-stacked.mapper';
 export * from './mosaic-grid.mapper';
 export * from './text-mosaic-hero.mapper';
+export * from './cta-footer.mapper';
+export * from './header-centered.mapper';
+export * from './header-minimal.mapper';
+export * from './header-compact.mapper';
+export * from './header-links.mapper';
 
 import { map404 } from './404.mapper';
 import { mapCategoryProgress } from './category-progress.mapper';
@@ -48,6 +53,10 @@ import { mapMediaIntro } from './media-intro.mapper';
 import { mapColumnsMediaStacked } from './columns-media-stacked.mapper';
 import { mapMosaicGrid } from './mosaic-grid.mapper';
 import { mapTextMosaicHero } from './text-mosaic-hero.mapper';
+import { mapCtaFooter } from './cta-footer.mapper';
+import { mapHeaderCentered } from './header-centered.mapper';
+import { mapHeaderMinimal } from './header-minimal.mapper';
+import { mapHeaderCompact } from './header-compact.mapper';
 
 export const componentMappers: Record<string, (props: any, cdn?: string) => any> = {
     'hero-section': mapHeroSection,
@@ -74,4 +83,8 @@ export const componentMappers: Record<string, (props: any, cdn?: string) => any>
     'columns-media-stacked': mapColumnsMediaStacked,
     'mosaic-grid': mapMosaicGrid,
     'text-mosaic-hero': mapTextMosaicHero,
+    'cta-footer': mapCtaFooter,
+    'header-centered': mapHeaderCentered,
+    'header-minimal': mapHeaderMinimal,
+    'header-compact': mapHeaderCompact,
 };

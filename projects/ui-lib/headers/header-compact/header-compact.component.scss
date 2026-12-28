@@ -1,0 +1,188 @@
+@use '../../../ui-lib/src/lib/styles/abstracts' as *;
+
+/* La barra es oscura en los dos temas: flota sobre imágenes y fondos de color. */
+.header-compact {
+  --hc-bg: rgba(14, 15, 18, 0.82);
+  --hc-line: rgba(255, 255, 255, 0.09);
+  --hc-text: #f2f2ee;
+  --hc-muted: rgba(242, 242, 238, 0.72);
+
+  position: sticky;
+  top: 1rem;
+  z-index: 100;
+  display: flex;
+  align-items: stretch;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  width: fit-content;
+  max-width: 100%;
+  color: var(--hc-text);
+
+  @include respond-max(xs) {
+    width: 100%;
+  }
+
+  &__segment {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.9rem;
+    padding: 0 1rem;
+    border: 1px solid var(--hc-line);
+    border-radius: 0.7rem;
+    background: var(--hc-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: inherit;
+    font: inherit;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+
+    &:focus-visible {
+      outline: 2px solid var(--content-highlight);
+      outline-offset: 2px;
+    }
+  }
+
+  &__menu {
+    flex-shrink: 0;
+    justify-content: center;
+    width: 2.9rem;
+    padding: 0;
+    cursor: pointer;
+
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+  }
+
+  &__main {
+    gap: 0.9rem;
+    padding-inline: 1.2rem;
+
+    @include respond-max(xs) {
+      flex: 1;
+      min-width: 0;
+      gap: 0.6rem;
+      padding-inline: 0.9rem;
+    }
+  }
+
+  &__brand {
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: inherit;
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--content-highlight);
+      outline-offset: 3px;
+    }
+  }
+
+  &__logo {
+    width: 1.75rem;
+    height: 1.75rem;
+    object-fit: contain;
+  }
+
+  &__wordmark {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-titles);
+    font-size: 1.45rem;
+    line-height: 1;
+    letter-spacing: 0.04em;
+
+    @include respond-max(xs) {
+      font-size: 1.2rem;
+      letter-spacing: 0.02em;
+    }
+  }
+
+  &__badge {
+    padding: 0.15rem 0.35rem 0.05rem;
+    background: var(--content-highlight);
+    color: #0f1117;
+    font-family: var(--font-titles);
+    font-size: 0.85rem;
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+
+  &__nav {
+    margin-left: 0.6rem;
+
+    ul {
+      display: flex;
+      gap: 1.6rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      color: var(--hc-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--hc-text);
+        outline: none;
+      }
+    }
+
+    @include respond-max(md) {
+      display: none;
+    }
+  }
+
+  &__secondary {
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    @include respond-max(sm) {
+      display: none;
+    }
+  }
+
+  &__cta {
+    flex-shrink: 0;
+    border-color: transparent;
+    background: var(--content-highlight);
+    color: #0f1117;
+    font-weight: 600;
+    backdrop-filter: none;
+
+    &:hover {
+      background: color-mix(in srgb, var(--content-highlight) 85%, white);
+    }
+
+    &:focus-visible {
+      outline-color: var(--hc-text);
+    }
+
+    @include respond-max(xs) {
+      padding-inline: 0.85rem;
+
+      ui-icon {
+        display: none;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-compact__segment,
+  .header-compact__nav a {
+    transition: none;
+  }
+}

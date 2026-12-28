@@ -1,0 +1,89 @@
+<header class="header-centered col-span-full" headerScroll [scrollThreshold]="40">
+  <a
+    class="header-centered__brand"
+    [href]="homeLink?.url ?? '/'"
+    [linkType]="homeLink?.linkType"
+    [attr.aria-label]="logoText || logo?.alt || homeLink?.label"
+  >
+    @if (logo) {
+      <img class="header-centered__logo is-light" [src]="logo.url" alt="" />
+    }
+    @if (logoDark ?? logo; as darkLogo) {
+      <img class="header-centered__logo is-dark" [src]="darkLogo.url" alt="" />
+    }
+    @if (logoText) {
+      <span class="header-centered__wordmark">{{ logoText }}</span>
+    }
+  </a>
+
+  @if (navItems?.length) {
+    <nav class="header-centered__nav" aria-label="Principal">
+      <ul class="header-centered__pill">
+        @for (item of navItems; track item.label; let i = $index) {
+          <li class="header-centered__item">
+            @if (item.children?.length) {
+              <button
+                type="button"
+                class="header-centered__link"
+                [attr.aria-expanded]="openDropdown === i"
+                [attr.aria-controls]="'header-centered-dd-' + i"
+                (click)="toggleDropdown(i)"
+              >
+                {{ item.label }}
+                <ui-icon name="chevron-down" [size]="14" color="currentColor"></ui-icon>
+              </button>
+              <ul
+                class="header-centered__dropdown"
+                [id]="'header-centered-dd-' + i"
+                [class.is-open]="openDropdown === i"
+              >
+                @for (child of item.children; track child.url) {
+                  <li>
+                    <a [href]="child.url" [linkType]="child.linkType" (click)="closeDropdown()">{{ child.label }}</a>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <a class="header-centered__link" [href]="item.url" [linkType]="item.linkType">{{ item.label }}</a>
+            }
+          </li>
+        }
+      </ul>
+    </nav>
+  }
+
+  <div class="header-centered__actions">
+    @if (secondaryAction) {
+      <a class="header-centered__secondary" [href]="secondaryAction.url" [linkType]="secondaryAction.linkType">
+        {{ secondaryAction.label }}
+      </a>
+    }
+    @if (cta) {
+      <a class="header-centered__cta" [href]="cta.url" [linkType]="cta.linkType">
+        {{ cta.label }}
+        <ui-icon [name]="cta.icon || 'arrow-right'" [size]="15" color="currentColor"></ui-icon>
+      </a>
+    }
+    @if (modalItems.length) {
+      <button
+        type="button"
+        class="btn btn-header header-centered__menu"
+        aria-label="Open nav"
+        [attr.aria-expanded]="isMenuOpen"
+        (click)="toggleMenu()"
+      >
+        <ui-icon name="menu" [size]="18" color="currentColor"></ui-icon>
+      </button>
+    }
+  </div>
+</header>
+
+@if (isMenuOpen || isMenuClosing) {
+  <lib-nav-modal
+    [navItems]="modalItems"
+    [socialItems]="socialItems"
+    [closing]="isMenuClosing"
+    (close)="closeMenu()"
+    (transitionend)="finishMenuClose($event)"
+  ></lib-nav-modal>
+}

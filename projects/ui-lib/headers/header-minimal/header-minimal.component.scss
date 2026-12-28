@@ -1,0 +1,148 @@
+@use '../../../ui-lib/src/lib/styles/abstracts' as *;
+
+.header-minimal {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: 1.4rem;
+  color: var(--header-link);
+  /* la línea inferior aparece al hacer scroll, de borde a borde */
+  box-shadow: 0 1px 0 0 transparent;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(-50vw + 50%);
+    z-index: -1;
+    background-color: transparent;
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  &.is-scrolled::before {
+    background-color: var(--content-bg);
+    border-bottom-color: var(--divider);
+  }
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--header-logo-text);
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 4px;
+    }
+  }
+
+  &__logo {
+    width: 2.25rem;
+    height: 2.25rem;
+    object-fit: contain;
+
+    &.is-dark {
+      display: none;
+    }
+  }
+
+  &__wordmark {
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  &__nav {
+    ul {
+      display: flex;
+      gap: clamp(2rem, 4.5vw, 4.5rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      position: relative;
+      color: inherit;
+      font-size: 0.95rem;
+      text-decoration: none;
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -0.3em;
+        width: 100%;
+        height: 1px;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.3s ease;
+      }
+
+      &:hover::after,
+      &:focus-visible::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+
+      &:focus-visible {
+        outline: none;
+      }
+    }
+
+    @include respond-max(sm) {
+      display: none;
+    }
+  }
+
+  &__menu {
+    display: none;
+    padding: 0.4rem 0;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 4px;
+    }
+
+    @include respond-max(sm) {
+      display: inline-block;
+    }
+  }
+}
+
+:host-context([data-theme='dark']) .header-minimal__logo {
+  &.is-light {
+    display: none;
+  }
+
+  &.is-dark {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-minimal,
+  .header-minimal::before,
+  .header-minimal__nav a::after {
+    transition: none;
+  }
+}

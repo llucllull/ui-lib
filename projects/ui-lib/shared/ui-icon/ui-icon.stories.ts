@@ -14,6 +14,14 @@ const ICONS = [
     'github',
     'sun',
     'moon',
+    'menu',
+    'x',
+    'chevron-down',
+    'chevron-left',
+    'chevron-right',
+    'play',
+    'ticket',
+    'info',
 ];
 
 export default {
