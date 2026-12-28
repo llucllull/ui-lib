@@ -15,6 +15,10 @@ All notable changes to this project will be documented in this file.
 - `lib-drawer`: left, right or bottom panel with focus trap, scroll lock, Escape/backdrop close and exit animation
 - mapper `breadcrumbs`
 
+### Fixed
+
+- `lib-header-centered` no longer uses `Array.prototype.flatMap`, which broke the publish build (ng-packagr compiles with a pre-ES2019 `lib`)
+
 ## [0.42.0] - 2026-12-28
 
 ### Added
