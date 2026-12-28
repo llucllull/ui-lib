@@ -33,6 +33,18 @@ All notable changes to this project will be documented in this file.
 - `countUp` directive and `parseCountUp`: counts from 0 to the number in a text when it enters the viewport; final value kept in `aria-label`
 - mappers `bento-grid`, `image-block`, `showcase-grid`, `image-scroll`, `partners-section` and `caos-scroll`
 - storybook: fictional partner logos (`partnerLogos` mock)
+- `lib-alert`: inline message in four states; `role=alert` for warning/error and `role=status` for info/success; dismissible; projected content
+- `ToastService` and `lib-toast-container`: signal-based toast queue with auto-dismiss, pause on hover/focus, actions, a max stack and a persistent live region; errors stay until dismissed
+- `lib-snackbar`: single bottom message with an action (undo), controlled by `open` / `closed`
+- `lib-loader`: `squares`, `dots` and `bar` indeterminate loaders, plus a `counter` page loader (huge percentage, simulated or real progress, curtain exit and `done` output)
+- `lib-skeleton`: `text`, `rect`, `circle` and `card` placeholders with shimmer
+- `lib-status-badge`: status label with a coloured square, optional live pulse
+- `lib-progress-bar`: accessible progress bar, indeterminate or segmented
+- `lib-empty-state`: empty view with icon, title, text and a link or button action
+- `lib-error-boundary`: swaps its content for a retry fallback when `error` is set, with optional technical details
+- `lib-state-overlay`: loading / error / empty / success layer over content, which stays in place, dimmed and `inert`
+- mappers `alert` and `empty-state`
+- theme tokens `--status-info`, `--status-success`, `--status-warning`, `--status-error` and `--status-neutral` in both themes; `UiLibFeedbackVariant` type and `UI_LIB_FEEDBACK_ICONS` in interfaces; `visually-hidden` mixin
 
 ### Changed
 

@@ -160,4 +160,11 @@
   --button-header-bg-hover: rgba(30, 37, 48, 0.06);
   --button-header-bg-scrolled-hover: #ffb300b9;
   --button-header-text-hover: var(--text-primary);
+
+  // Estados (alertas, toasts, badges)
+  --status-info: #0066dd;
+  --status-success: #1d7a45;
+  --status-warning: #a15c00;
+  --status-error: #c42b1c;
+  --status-neutral: #5b6472;
 }

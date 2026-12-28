@@ -1,0 +1,42 @@
+@switch (variant) {
+  @case ('counter') {
+    @if (!finished()) {
+      <div
+        class="loader-counter"
+        [class.is-fullscreen]="fullscreen"
+        [class.is-exiting]="exiting()"
+        role="progressbar"
+        [attr.aria-label]="label"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-valuenow]="rounded()"
+      >
+        <span class="loader-counter__label" aria-hidden="true">{{ label }}</span>
+        <span class="loader-counter__value" aria-hidden="true">{{ rounded() }}<span class="loader-counter__unit">%</span></span>
+        <span class="loader-counter__line" [style.transform]="'scaleX(' + shown() / 100 + ')'" aria-hidden="true"></span>
+      </div>
+    }
+  }
+  @case ('bar') {
+    <span class="loader-bar" role="status">
+      <span class="loader-sr">{{ label }}</span>
+      <span class="loader-bar__fill" aria-hidden="true"></span>
+    </span>
+  }
+  @case ('dots') {
+    <span class="loader-dots" [attr.data-size]="size" role="status">
+      <span class="loader-sr">{{ label }}</span>
+      <span class="loader-dots__dot" aria-hidden="true"></span>
+      <span class="loader-dots__dot" aria-hidden="true"></span>
+      <span class="loader-dots__dot" aria-hidden="true"></span>
+    </span>
+  }
+  @default {
+    <span class="loader-squares" [attr.data-size]="size" role="status">
+      <span class="loader-sr">{{ label }}</span>
+      @for (delay of cells; track $index) {
+        <span class="loader-squares__cell" [style.animation-delay.ms]="delay * 110" aria-hidden="true"></span>
+      }
+    </span>
+  }
+}

@@ -1,0 +1,99 @@
+:host {
+  display: block;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 32rem;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 1.5rem;
+  color: var(--text-primary);
+  text-align: center;
+
+  &__icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    margin-bottom: 1.75rem;
+    border: 4px solid var(--text-primary);
+    background: var(--content-bg);
+
+    /* bloque de acento desplazado detrás del icono */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 4px -14px -14px 4px;
+      z-index: -1;
+      background: var(--content-highlight);
+    }
+  }
+
+  &__title {
+    margin: 0 0 0.6rem;
+    font-family: var(--font-titles);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  &__text {
+    max-width: 38ch;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--text-primary-70);
+  }
+
+  &__button {
+    margin-top: 1.75rem;
+    padding: 0.8rem 1.4rem;
+    border: 4px solid var(--text-primary);
+    background: var(--text-primary);
+    color: var(--content-bg);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+
+    &:hover {
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 3px;
+    }
+  }
+
+  &.is-compact {
+    padding-block: 2rem;
+
+    .empty-state__icon {
+      width: 3rem;
+      height: 3rem;
+      margin-bottom: 1.25rem;
+      border-width: 3px;
+
+      &::before {
+        inset: 3px -8px -8px 3px;
+      }
+    }
+
+    .empty-state__title {
+      font-size: 1.6rem;
+    }
+
+    .empty-state__text {
+      font-size: 0.9rem;
+    }
+  }
+}
