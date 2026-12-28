@@ -12,10 +12,15 @@ All notable changes to this project will be documented in this file.
 - `lib-text-block`: large text revealed on scroll, plus a `quote` variant with author and role
 - mappers `timeline`, `work-list`, `feature-grid` and `text-block`
 
+### Changed
+
+- publish workflow builds with `tsconfig.lib.prod.json`, the same TypeScript settings as `ng build`
+
 ### Fixed
 
 - dark theme: `--text-primary-raw` held the light theme values, so `--text-primary-10…90` were dark on a dark background
 - `HeaderCentered / DropdownOpen` story no longer fails on mobile, where the dropdown is not rendered
+- `lib-header-centered` no longer uses `Array.prototype.flatMap`, which broke the publish build (ng-packagr compiles with a pre-ES2019 `lib`)
 
 ## [0.39.0] - 2026-12-28
 
