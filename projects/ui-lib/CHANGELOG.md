@@ -15,6 +15,10 @@ All notable changes to this project will be documented in this file.
 - `lib-drawer`: left, right or bottom panel with focus trap, scroll lock, Escape/backdrop close and exit animation
 - mapper `breadcrumbs`
 
+### Changed
+
+- publish workflow builds with `tsconfig.lib.prod.json`, the same TypeScript settings as `ng build`
+
 ### Fixed
 
 - `lib-header-centered` no longer uses `Array.prototype.flatMap`, which broke the publish build (ng-packagr compiles with a pre-ES2019 `lib`)
