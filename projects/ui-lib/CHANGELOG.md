@@ -19,6 +19,14 @@ All notable changes to this project will be documented in this file.
 - mappers `alert` and `empty-state`
 - theme tokens `--status-info`, `--status-success`, `--status-warning`, `--status-error` and `--status-neutral` in both themes; `UiLibFeedbackVariant` type and `UI_LIB_FEEDBACK_ICONS` in interfaces; `visually-hidden` mixin
 
+### Changed
+
+- publish workflow builds with `tsconfig.lib.prod.json`, the same TypeScript settings as `ng build`
+
+### Fixed
+
+- `lib-header-centered` no longer uses `Array.prototype.flatMap`, which broke the publish build (ng-packagr compiles with a pre-ES2019 `lib`)
+
 ## [0.41.0] - 2026-12-28
 
 ### Added
