@@ -1,0 +1,145 @@
+@use '../../../ui-lib/src/lib/styles/abstracts' as *;
+
+.work-list {
+  padding-block: clamp(4rem, 9vw, 7rem);
+  row-gap: 3rem;
+  align-items: start;
+  color: var(--text-primary);
+
+  &__head {
+    position: sticky;
+    top: 6rem;
+
+    @include respond-max(md) {
+      position: static;
+    }
+  }
+
+  &__title {
+    margin: 0 0 clamp(1.5rem, 4vw, 4rem);
+    font-family: var(--font-base);
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: var(--text-primary-50);
+  }
+
+  &__intro {
+    max-width: 22ch;
+    margin: 0;
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    line-height: 1.3;
+  }
+
+  &__items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    padding-block: clamp(1.75rem, 3vw, 2.5rem);
+    border-bottom: 1px solid var(--divider);
+
+    &:first-child {
+      padding-top: 0;
+    }
+  }
+
+  &__index {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary-50);
+  }
+
+  &__name {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 0;
+    font-family: var(--font-base);
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+    ui-icon {
+      flex-shrink: 0;
+      margin-top: 0.15em;
+      opacity: 0;
+      transform: translate(-6px, 6px);
+      transition:
+        opacity 0.25s ease,
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+
+  a.work-list__name:hover,
+  a.work-list__name:focus-visible {
+    transform: translateX(0.5rem);
+    outline: none;
+
+    ui-icon {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  a.work-list__name:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.12em;
+  }
+
+  &__text {
+    max-width: 42ch;
+    margin: 1rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--text-primary-60);
+  }
+
+  &__preview {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    width: clamp(14rem, 22vw, 20rem);
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    scale: 0.92;
+    transition:
+      opacity 0.25s ease,
+      scale 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+    &.is-visible {
+      opacity: 1;
+      scale: 1;
+    }
+
+    img,
+    ui-image,
+    ::ng-deep img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-list__name,
+  .work-list__name ui-icon {
+    transition: none;
+  }
+}

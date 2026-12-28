@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.40.0] - 2026-12-28
+
+### Added
+
+- `lib-timeline` and `lib-timeline-item`: career timeline with period, marker-highlighted role, company and text; sticky image on the left; `highlight` and `plain` variants
+- `lib-work-list`: numbered list of projects with large titles and an image preview that follows the cursor (mouse only, off with reduced motion)
+- `lib-feature-grid`: features in columns split by vertical rules, with optional icon, tag and link (the whole column is clickable)
+- `lib-text-block`: large text revealed on scroll, plus a `quote` variant with author and role
+- mappers `timeline`, `work-list`, `feature-grid` and `text-block`
+
+### Fixed
+
+- dark theme: `--text-primary-raw` held the light theme values, so `--text-primary-10…90` were dark on a dark background
+- `HeaderCentered / DropdownOpen` story no longer fails on mobile, where the dropdown is not rendered
+
 ## [0.39.0] - 2026-12-28
 
 ### Added

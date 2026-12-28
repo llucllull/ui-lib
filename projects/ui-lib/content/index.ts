@@ -13,3 +13,7 @@ export * from './media-intro';
 export * from './columns-media-stacked';
 export * from './mosaic-grid';
 export * from './text-mosaic-hero';
+export * from './timeline-item';
+export * from './work-list';
+export * from './feature-grid';
+export * from './text-block';

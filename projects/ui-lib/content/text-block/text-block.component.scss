@@ -1,0 +1,61 @@
+@use '../../../ui-lib/src/lib/styles/abstracts' as *;
+
+.text-block {
+  padding-block: clamp(4rem, 10vw, 8rem);
+  color: var(--text-primary);
+
+  &__text {
+    margin: 0;
+    font-family: var(--font-base);
+    font-size: clamp(1.75rem, 4.2vw, 3.75rem);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    text-wrap: pretty;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__figure {
+    position: relative;
+    margin: 0;
+    padding-left: clamp(0rem, 6vw, 5.5rem);
+  }
+
+  &__mark {
+    position: absolute;
+    top: -0.12em;
+    left: 0;
+    font-family: var(--font-titles);
+    font-size: clamp(5rem, 12vw, 10rem);
+    line-height: 1;
+    color: var(--content-highlight);
+
+    @include respond-max(sm) {
+      position: static;
+      display: block;
+      height: 0.55em;
+    }
+  }
+
+  &__caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  &__author {
+    font-family: var(--font-titles);
+    font-size: 1.5rem;
+    letter-spacing: 0.03em;
+  }
+
+  &__role {
+    font-size: 0.95rem;
+    color: var(--text-primary-60);
+  }
+}

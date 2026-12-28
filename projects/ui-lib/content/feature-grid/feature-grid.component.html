@@ -1,0 +1,39 @@
+<section class="feature-grid col-span-full">
+  @if (pretitle || button) {
+    <header class="feature-grid__head">
+      @if (pretitle) {
+        <h2 class="feature-grid__pretitle">{{ pretitle }}</h2>
+      }
+      @if (button) {
+        <a class="feature-grid__button" [href]="button.url" [linkType]="button.linkType">{{ button.label }}</a>
+      }
+    </header>
+  }
+
+  @if (items?.length) {
+    <ul class="feature-grid__items">
+      @for (item of items; track item.title) {
+        <li class="feature-grid__item">
+          @if (item.icon) {
+            <span class="feature-grid__icon" aria-hidden="true">
+              <ui-icon [name]="item.icon" [size]="20" color="currentColor"></ui-icon>
+            </span>
+          }
+          <h3 class="feature-grid__title">
+            @if (item.link?.url) {
+              <a [href]="item.link!.url" [linkType]="item.link!.linkType">{{ item.title }}</a>
+            } @else {
+              {{ item.title }}
+            }
+          </h3>
+          @if (item.text) {
+            <p class="feature-grid__text">{{ item.text }}</p>
+          }
+          @if (item.tag) {
+            <span class="feature-grid__tag">{{ item.tag }}</span>
+          }
+        </li>
+      }
+    </ul>
+  }
+</section>

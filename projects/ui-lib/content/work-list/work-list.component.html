@@ -1,0 +1,41 @@
+<section class="work-list main-grid col-span-full">
+  <header class="work-list__head col-span-full md:col-span-5">
+    @if (title) {
+      <h2 class="work-list__title">{{ title }}</h2>
+    }
+    @if (intro) {
+      <p class="work-list__intro">{{ intro }}</p>
+    }
+  </header>
+
+  @if (items?.length) {
+    <ol class="work-list__items col-span-full md:col-span-6 md:col-start-7" (pointermove)="onMove($event)" (pointerleave)="onLeave()">
+      @for (item of items; track item.title; let i = $index) {
+        <li class="work-list__item" (pointerenter)="onEnter(i)">
+          <span class="work-list__index" aria-hidden="true">{{ pad(i) }}</span>
+          @if (item.link?.url) {
+            <a class="work-list__name" [href]="item.link!.url" [linkType]="item.link!.linkType">
+              {{ item.title }}
+              <ui-icon name="arrow-up-right" [size]="28" color="currentColor"></ui-icon>
+            </a>
+          } @else {
+            <h3 class="work-list__name">{{ item.title }}</h3>
+          }
+          @if (item.text) {
+            <p class="work-list__text">{{ item.text }}</p>
+          }
+        </li>
+      }
+    </ol>
+  }
+
+  <div #preview class="work-list__preview" [class.is-visible]="!!activeImage" aria-hidden="true">
+    @if (activeImage; as image) {
+      @if (image.publicId) {
+        <ui-image [publicId]="image.publicId"></ui-image>
+      } @else {
+        <img [src]="image.url" alt="" />
+      }
+    }
+  </div>
+</section>
