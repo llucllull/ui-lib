@@ -49,10 +49,11 @@ export class HeaderCenteredComponent {
 
     /** Enlaces para el NavModal: los hijos de un desplegable pasan a ser enlaces sueltos. */
     get modalItems(): UiLibNavItemsI[] {
-        return (this.navItems ?? []).flatMap((item) => {
-            const children = (item.children ?? []).map((child) => ({ ...child, name: child.label }));
-            return item.url ? [{ ...item, name: item.name ?? item.label }, ...children] : children;
-        });
+        // reduce en vez de flatMap: el build de publicación compila con una lib anterior a ES2019
+        return (this.navItems ?? []).reduce<UiLibNavItemsI[]>((items, item) => {
+            const children = (item.children ?? []).map((child: UiLibNavItemsI) => ({ ...child, name: child.label }));
+            return item.url ? [...items, { ...item, name: item.name ?? item.label }, ...children] : [...items, ...children];
+        }, []);
     }
 
     toggleDropdown(index: number): void {
