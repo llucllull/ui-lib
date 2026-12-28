@@ -1,0 +1,145 @@
+@use '../../../ui-lib/src/lib/styles/abstracts' as *;
+
+.showcase {
+  padding-block: clamp(3rem, 7vw, 6rem);
+  color: var(--text-primary);
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--font-titles);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 400;
+    line-height: 0.9;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(3rem, 6vw, 5rem) clamp(1rem, 2vw, 1.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    /* 7 + 5, luego 5 + 7; la columna estrecha baja un poco */
+    > :nth-child(4n + 1) { grid-column: 1 / 8; }
+    > :nth-child(4n + 2) { grid-column: 9 / 13; margin-top: clamp(4rem, 10vw, 9rem); }
+    > :nth-child(4n + 3) { grid-column: 1 / 6; margin-top: clamp(-6rem, -5vw, -2rem); }
+    > :nth-child(4n + 4) { grid-column: 7 / 13; }
+
+    > :nth-child(4n + 2) .showcase__media,
+    > :nth-child(4n + 3) .showcase__media {
+      aspect-ratio: 4 / 5;
+    }
+
+    @include respond-max(sm) {
+      > :nth-child(n) {
+        grid-column: 1 / -1;
+        margin-top: 0;
+      }
+
+      > :nth-child(n) .showcase__media {
+        aspect-ratio: 4 / 3;
+      }
+    }
+  }
+
+  &__item {
+    position: relative;
+    min-width: 0;
+
+    &:has(a) {
+      cursor: pointer;
+    }
+
+    &:hover .showcase__media img,
+    &:hover .showcase__media ::ng-deep img {
+      transform: scale(1.04);
+    }
+
+    &:hover .showcase__name a,
+    &:focus-within .showcase__name a {
+      text-decoration: underline;
+    }
+  }
+
+  &__media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--surface-primary);
+
+    img,
+    ui-image,
+    ::ng-deep img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+
+  &__info {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 4px solid var(--text-primary);
+  }
+
+  &__name {
+    margin: 0;
+    font-family: var(--font-titles);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.12em;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+      }
+
+      &:focus-visible {
+        outline: none;
+      }
+    }
+  }
+
+  &__meta {
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    color: var(--text-primary-60);
+  }
+
+  &__text {
+    max-width: 48ch;
+    margin: 0.5rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text-primary-70);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase__media img,
+  .showcase__media ::ng-deep img {
+    transition: none;
+  }
+}
