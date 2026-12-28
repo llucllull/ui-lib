@@ -1,0 +1,22 @@
+<nav class="scroll-nav" [attr.aria-label]="label" [style.--scroll-nav-progress]="progress() / 100">
+  @if (title) {
+    <p class="scroll-nav__title">{{ title }}</p>
+  }
+  <div class="scroll-nav__track" aria-hidden="true"><span class="scroll-nav__fill"></span></div>
+  <ol class="scroll-nav__list">
+    @for (item of items; track item.id) {
+      <li>
+        <a
+          class="scroll-nav__link"
+          [href]="'#' + item.id"
+          [class.is-active]="active() === item.id"
+          [attr.aria-current]="active() === item.id ? 'location' : null"
+          (click)="go($event, item.id)"
+        >
+          {{ item.label }}
+        </a>
+      </li>
+    }
+  </ol>
+  <p class="scroll-nav__progress" aria-hidden="true">{{ progress() }}%</p>
+</nav>

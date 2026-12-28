@@ -1,0 +1,105 @@
+:host {
+  display: block;
+}
+
+.tabs {
+  color: var(--text-primary);
+
+  &__list {
+    position: relative;
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--divider);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__tab {
+    flex-shrink: 0;
+    padding: 0.85rem 1rem;
+    border: 0;
+    background: transparent;
+    color: var(--text-primary-60);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover:not(:disabled) {
+      color: var(--text-primary);
+    }
+
+    &.is-active {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: -2px;
+    }
+  }
+
+  &__indicator {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 4px;
+    background: var(--text-primary);
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &__panel {
+    padding-top: 1.5rem;
+
+    &:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 4px;
+    }
+  }
+
+  /* boxed: pestañas como bloques; la activa se rellena */
+  &[data-variant='boxed'] {
+    .tabs__list {
+      gap: 0;
+      border: 4px solid var(--text-primary);
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .tabs__tab {
+      position: relative;
+      z-index: 1;
+      padding: 0.6rem 1.1rem;
+
+      &.is-active {
+        color: var(--content-bg);
+      }
+    }
+
+    .tabs__indicator {
+      top: 0;
+      height: 100%;
+      z-index: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs__indicator {
+    transition: none;
+  }
+}
