@@ -13,6 +13,14 @@ All notable changes to this project will be documented in this file.
 - mappers `info-modal`, `gallery-modal` and `video-modal`
 - `ui-icon`: `check`, `circle-check`, `circle-alert`, `triangle-alert`, `search`, `refresh-cw`, `inbox`, `plus`, `minus` and `external-link`
 
+### Changed
+
+- publish workflow builds with `tsconfig.lib.prod.json`, the same TypeScript settings as `ng build`
+
+### Fixed
+
+- `lib-header-centered` no longer uses `Array.prototype.flatMap`, which broke the publish build (ng-packagr compiles with a pre-ES2019 `lib`)
+
 ## [0.38.0] - 2026-12-28
 
 ### Added
