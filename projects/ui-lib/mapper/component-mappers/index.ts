@@ -43,6 +43,7 @@ export * from './partners-section.mapper';
 export * from './caos-scroll.mapper';
 export * from './alert.mapper';
 export * from './empty-state.mapper';
+export * from './breadcrumbs.mapper';
 
 import { map404 } from './404.mapper';
 import { mapCategoryProgress } from './category-progress.mapper';
@@ -87,6 +88,7 @@ import { mapPartnersSection } from './partners-section.mapper';
 import { mapCaosScroll } from './caos-scroll.mapper';
 import { mapAlert } from './alert.mapper';
 import { mapEmptyState } from './empty-state.mapper';
+import { mapBreadcrumbs } from './breadcrumbs.mapper';
 
 export const componentMappers: Record<string, (props: any, cdn?: string) => any> = {
     'hero-section': mapHeroSection,
@@ -132,4 +134,5 @@ export const componentMappers: Record<string, (props: any, cdn?: string) => any>
     'caos-scroll': mapCaosScroll,
     'alert': mapAlert,
     'empty-state': mapEmptyState,
+    'breadcrumbs': mapBreadcrumbs,
 };

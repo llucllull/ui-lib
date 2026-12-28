@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.43.0] - 2026-12-28
+
+### Added
+
+- new `@lluc_llull/ui-lib/navigation` entry point
+- `lib-pagination` and `paginationRange`: page buttons with ellipsis and a fixed number of slots; emits `pageChange`
+- `lib-breadcrumbs`: trail with `aria-current` on the last crumb; collapses the middle crumbs past `maxItems`
+- `lib-tabs` and `lib-tab`: WAI-ARIA tabs with arrow/Home/End keys, roving tabindex, lazy panels, sliding indicator, `underline` and `boxed` variants
+- `lib-stepper`: horizontal or vertical process steps with done/current states and optional navigation back
+- `lib-scroll-nav`: on-page index that tracks the section being read and the reading progress; sticky list on desktop, horizontal bar on mobile
+- `lib-drawer`: left, right or bottom panel with focus trap, scroll lock, Escape/backdrop close and exit animation
+- mapper `breadcrumbs`
+
 ## [0.42.0] - 2026-12-28
 
 ### Added

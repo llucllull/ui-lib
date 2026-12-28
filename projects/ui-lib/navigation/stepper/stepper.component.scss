@@ -1,0 +1,176 @@
+@use '../../../ui-lib/src/lib/styles/abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.stepper {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-primary);
+
+  &__step {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: flex-start;
+    min-width: 0;
+
+    &:last-child {
+      flex: 0 1 auto;
+    }
+  }
+
+  &__trigger {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+  }
+
+  button.stepper__trigger {
+    cursor: pointer;
+
+    &:hover .stepper__label {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 4px;
+    }
+  }
+
+  &__marker {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 3px solid var(--text-primary-20);
+    background: var(--content-bg);
+    color: var(--text-primary-60);
+    font-family: var(--font-titles);
+    font-size: 1.2rem;
+    line-height: 1;
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  &__text {
+    display: grid;
+    gap: 0.15rem;
+    padding-top: 0.3rem;
+    padding-right: 1rem;
+    min-width: 0;
+  }
+
+  &__label {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-primary-60);
+  }
+
+  &__description {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--text-primary-60);
+  }
+
+  &__sr {
+    @include visually-hidden;
+  }
+
+  &__line {
+    flex: 1;
+    align-self: flex-start;
+    min-width: 1.5rem;
+    height: 3px;
+    margin: 1.05rem 0.75rem 0 0;
+    background: var(--text-primary-20);
+  }
+
+  &__step.is-done {
+    .stepper__marker {
+      border-color: var(--text-primary);
+      background: var(--text-primary);
+      color: var(--content-bg);
+    }
+
+    .stepper__label {
+      color: var(--text-primary);
+    }
+
+    .stepper__line {
+      background: var(--text-primary);
+    }
+  }
+
+  &__step.is-current {
+    .stepper__marker {
+      border-color: var(--text-primary);
+      background: var(--content-highlight);
+      color: #0f1117;
+    }
+
+    .stepper__label {
+      color: var(--text-primary);
+    }
+  }
+
+  /* vertical: la línea baja desde el marcador */
+  &[data-orientation='vertical'] {
+    flex-direction: column;
+
+    .stepper__step {
+      flex-direction: column;
+      padding-bottom: 0;
+    }
+
+    .stepper__line {
+      flex: none;
+      width: 3px;
+      min-width: 0;
+      height: auto;
+      min-height: 1.75rem;
+      margin: 0.35rem 0 0.35rem calc(1.125rem - 1.5px);
+    }
+  }
+
+  /* en móvil el horizontal solo enseña el texto del paso actual */
+  @include respond-max(sm) {
+    &[data-orientation='horizontal'] {
+      .stepper__step:not(.is-current) .stepper__text {
+        @include visually-hidden;
+      }
+
+      .stepper__line {
+        margin-right: 0.5rem;
+        margin-left: 0.5rem;
+      }
+
+      .stepper__trigger {
+        gap: 0.5rem;
+      }
+
+      .stepper__step.is-current {
+        flex: 3;
+
+        .stepper__text {
+          min-width: 7rem;
+          padding-right: 0.5rem;
+        }
+      }
+    }
+  }
+}
