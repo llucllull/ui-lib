@@ -17,6 +17,11 @@ All notable changes to this project will be documented in this file.
 ### Changed
 
 - storybook preview loads Bebas Neue and Inter, the fonts behind `--font-titles` and `--font-base`
+- publish workflow builds with `tsconfig.lib.prod.json`, the same TypeScript settings as `ng build`
+
+### Fixed
+
+- `lib-header-centered` no longer uses `Array.prototype.flatMap`, which broke the publish build (ng-packagr compiles with a pre-ES2019 `lib`)
 
 ## [0.37.6] - 2026-12-28
 
