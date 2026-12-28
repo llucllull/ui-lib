@@ -1,0 +1,50 @@
+<div class="info-modal__backdrop" (click)="close.emit()"></div>
+
+<section
+  class="info-modal__panel"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-labelledby]="title ? titleId : null"
+  [attr.aria-label]="title ? null : closeLabel"
+  focusTrap
+  (focusTrapEscape)="close.emit()"
+  (transitionend)="onPanelTransitionEnd($event)"
+>
+  <button type="button" class="info-modal__close" [attr.aria-label]="closeLabel" (click)="close.emit()">
+    <ui-icon name="x" [size]="20" color="currentColor"></ui-icon>
+  </button>
+
+  @if (icon) {
+    <span class="info-modal__icon" aria-hidden="true">
+      <ui-icon [name]="icon" [size]="22" color="currentColor"></ui-icon>
+    </span>
+  }
+
+  @if (title) {
+    <h2 class="info-modal__title" [id]="titleId">{{ title }}</h2>
+  }
+
+  @if (text) {
+    <div class="info-modal__text" [innerHTML]="text"></div>
+  }
+
+  @if (actions?.length) {
+    <div class="info-modal__actions">
+      @for (item of actions; track item.label; let first = $first) {
+        <a
+          class="btn"
+          [class.btn-primary]="first"
+          [class.btn-link]="!first"
+          [href]="item.url"
+          [linkType]="item.linkType"
+          (click)="action.emit(item)"
+        >
+          {{ item.label }}
+          @if (item.icon) {
+            <ui-icon [name]="item.icon" [size]="16" color="currentColor"></ui-icon>
+          }
+        </a>
+      }
+    </div>
+  }
+</section>

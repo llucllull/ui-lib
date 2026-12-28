@@ -1,0 +1,133 @@
+@use '../../../ui-lib/src/lib/styles/abstracts' as *;
+
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.info-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--content-overlay);
+  opacity: 1;
+  transition: opacity 280ms $ease;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.info-modal__panel {
+  position: relative;
+  width: min(36rem, 100%);
+  max-height: calc(100dvh - 3rem);
+  overflow-y: auto;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  border: 4px solid var(--border-primary);
+  background: var(--modal-bg);
+  color: var(--item-text);
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 320ms $ease,
+    transform 320ms $ease;
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+:host.is-closing {
+  pointer-events: none;
+
+  .info-modal__backdrop {
+    opacity: 0;
+  }
+
+  .info-modal__panel {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.info-modal__close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  background: none;
+  color: var(--close-btn);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--modal-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+  }
+}
+
+.info-modal__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 1.25rem;
+  background: var(--content-highlight);
+  color: #0f1117;
+}
+
+.info-modal__title {
+  margin: 0 2.5rem 0.75rem 0;
+  font-family: var(--font-titles);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.info-modal__text {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--item-text);
+
+  :is(p, ul, ol) {
+    margin: 0 0 0.9rem;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.info-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .info-modal__backdrop,
+  .info-modal__panel {
+    transition-duration: 1ms;
+  }
+}

@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.39.0] - 2026-12-28
+
+### Added
+
+- `lib-info-modal`: centred dialog with icon, HTML text and actions; emits `close`, `closed` and `action`
+- `lib-gallery-modal`: full-screen image viewer with counter, thumbnails, arrows, keyboard and swipe
+- `lib-video-modal`: full-screen player for YouTube (youtube-nocookie), Vimeo (dnt) and video files; other URLs are not embedded
+- `focusTrap` directive: moves and keeps focus inside, Escape output, scroll lock and focus restore
+- mappers `info-modal`, `gallery-modal` and `video-modal`
+- `ui-icon`: `check`, `circle-check`, `circle-alert`, `triangle-alert`, `search`, `refresh-cw`, `inbox`, `plus`, `minus` and `external-link`
+
 ## [0.38.0] - 2026-12-28
 
 ### Added

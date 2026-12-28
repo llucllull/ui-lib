@@ -22,6 +22,16 @@ const ICONS = [
     'play',
     'ticket',
     'info',
+    'check',
+    'circle-check',
+    'circle-alert',
+    'triangle-alert',
+    'search',
+    'refresh-cw',
+    'inbox',
+    'plus',
+    'minus',
+    'external-link',
 ];
 
 export default {
