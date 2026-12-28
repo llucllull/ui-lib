@@ -2,6 +2,32 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.37.6] - 2026-12-28
+
+### Added
+
+- stories for forms (form-field, form-input, form-textarea, form-select, form-toggle, contact-form), modals (lang-modal, nav-modal) and shared (ui-icon, ui-image)
+- interaction tests in stories for contact-form, form-toggle, lang-modal and nav-modal
+- storybook "Introducción" docs page (installation, theming, images, entry points)
+- storybook theme toolbar (light / dark) synced with `:root[data-theme]`
+- form controls spec (ids and label association)
+
+### Changed
+
+- storybook viewports migrated to the Storybook 10 format (`viewport.options` + `initialGlobals`)
+- storybook favicon, title and brand now use local assets
+- 404 story rewritten with icon / no icon / no button variants
+- rename "Effects/Dynamic Background" story to "Effects/DynamicBackground"
+
+### Fixed
+
+- form-input, form-textarea, form-select and form-toggle no longer duplicate their `id` on the host element, so `<label for>` targets the native control
+- 404 no longer renders `ui-icon` when the button has no icon
+
+### Removed
+
+- `@storybook/addon-onboarding`
+
 ## [0.37.5] - 2026-11-13
 
 ### Changed
