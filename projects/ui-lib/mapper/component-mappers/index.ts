@@ -31,6 +31,10 @@ export * from './header-links.mapper';
 export * from './info-modal.mapper';
 export * from './gallery-modal.mapper';
 export * from './video-modal.mapper';
+export * from './timeline.mapper';
+export * from './work-list.mapper';
+export * from './feature-grid.mapper';
+export * from './text-block.mapper';
 
 import { map404 } from './404.mapper';
 import { mapCategoryProgress } from './category-progress.mapper';
@@ -63,6 +67,10 @@ import { mapHeaderCompact } from './header-compact.mapper';
 import { mapInfoModal } from './info-modal.mapper';
 import { mapGalleryModal } from './gallery-modal.mapper';
 import { mapVideoModal } from './video-modal.mapper';
+import { mapTimeline } from './timeline.mapper';
+import { mapWorkList } from './work-list.mapper';
+import { mapFeatureGrid } from './feature-grid.mapper';
+import { mapTextBlock } from './text-block.mapper';
 
 export const componentMappers: Record<string, (props: any, cdn?: string) => any> = {
     'hero-section': mapHeroSection,
@@ -96,4 +104,8 @@ export const componentMappers: Record<string, (props: any, cdn?: string) => any>
     'info-modal': mapInfoModal,
     'gallery-modal': mapGalleryModal,
     'video-modal': mapVideoModal,
+    'timeline': mapTimeline,
+    'work-list': mapWorkList,
+    'feature-grid': mapFeatureGrid,
+    'text-block': mapTextBlock,
 };

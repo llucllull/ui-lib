@@ -1,0 +1,53 @@
+@use '../../../ui-lib/src/lib/styles/abstracts' as *;
+
+.timeline {
+  margin-inline: calc(-50vw + 50%);
+  padding-inline: calc(50vw - 50%);
+  color: var(--text-primary);
+
+  /* el acento es siempre claro: el texto va oscuro en los dos temas */
+  &.is-highlight {
+    --timeline-marker: #ffffff;
+    background: var(--content-highlight);
+    color: #0f1117;
+  }
+
+  &__inner {
+    width: 100%;
+    padding-block: clamp(4rem, 9vw, 7.5rem);
+    align-items: start;
+  }
+
+  &__media {
+    position: sticky;
+    top: 6rem;
+
+    img,
+    ui-image {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @include respond-max(md) {
+      position: static;
+      max-width: 22rem;
+    }
+  }
+
+  &__title {
+    margin: 0 0 clamp(2rem, 4vw, 3rem);
+    font-family: var(--font-titles);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 400;
+    line-height: 0.9;
+  }
+
+  &__list {
+    display: grid;
+    gap: clamp(2.25rem, 4vw, 3.25rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}

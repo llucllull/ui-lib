@@ -73,6 +73,8 @@ export const OnlyCta: Story = {
 export const DropdownOpen: Story = {
     args: Default.args,
     play: async ({ canvasElement }) => {
+        // el desplegable solo existe en escritorio: por debajo de md se usa el menú modal
+        if (window.innerWidth < 1024) return;
         const canvas = within(canvasElement);
         const trigger = canvas.getByRole('button', { name: /Proyectos/ });
         await userEvent.click(trigger);
