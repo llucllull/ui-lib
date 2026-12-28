@@ -1,0 +1,91 @@
+:host {
+  display: block;
+}
+
+.progress {
+  color: var(--text-primary);
+
+  &__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  &__label {
+    font-weight: 500;
+  }
+
+  &__value {
+    font-family: var(--font-titles);
+    font-size: 1.35rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  &__track {
+    position: relative;
+    height: 0.5rem;
+    overflow: hidden;
+    background: var(--text-primary-10);
+
+    &.is-segmented {
+      display: flex;
+      gap: 4px;
+      height: 0.75rem;
+      background: none;
+    }
+  }
+
+  &__fill {
+    display: block;
+    height: 100%;
+    background: var(--text-primary);
+    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &__track.is-indeterminate &__fill {
+    position: absolute;
+    width: 35%;
+    animation: progress-indeterminate 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  &__segment {
+    flex: 1;
+    background: var(--text-primary-10);
+    transition: background-color 0.3s ease;
+
+    &.is-filled {
+      background: var(--text-primary);
+    }
+
+    &.is-filled:last-of-type,
+    &.is-filled:has(+ :not(.is-filled)) {
+      background: var(--content-highlight);
+    }
+  }
+}
+
+@keyframes progress-indeterminate {
+  from {
+    left: -35%;
+  }
+  to {
+    left: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress__fill {
+    transition: none;
+  }
+
+  .progress__track.is-indeterminate .progress__fill {
+    left: 0;
+    width: 100%;
+    opacity: 0.4;
+    animation: none;
+  }
+}

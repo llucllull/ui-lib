@@ -55,3 +55,16 @@
     background-color: rgba(255, 0, 0, 0.13);
   }
 }
+
+// Oculta un elemento a la vista pero lo deja disponible para lectores de pantalla
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,171 @@
+@use '../../../ui-lib/src/lib/styles/abstracts' as *;
+
+.toasts {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  width: min(24rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+
+  &[data-position='bottom-right'] {
+    right: 1rem;
+    bottom: 1rem;
+  }
+
+  &[data-position='bottom-center'] {
+    left: 50%;
+    bottom: 1rem;
+    transform: translateX(-50%);
+  }
+
+  &[data-position='top-right'] {
+    top: 1rem;
+    right: 1rem;
+    flex-direction: column-reverse;
+  }
+}
+
+/* el toast va en el color contrario al fondo para separarse de la página */
+.toast {
+  --toast-color: var(--status-info);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: start;
+  gap: 0.75rem;
+  padding: 0.9rem 0.75rem 0.9rem 1rem;
+  overflow: hidden;
+  border-left: 4px solid var(--toast-color);
+  background: var(--text-primary);
+  color: var(--content-bg);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+  animation: toast-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &[data-variant='success'] { --toast-color: var(--status-success); }
+  &[data-variant='warning'] { --toast-color: var(--status-warning); }
+  &[data-variant='error'] { --toast-color: var(--status-error); }
+
+  &.is-leaving {
+    opacity: 0;
+    transform: translateX(1.5rem);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  &__icon {
+    display: flex;
+    margin-top: 0.1rem;
+    /* los colores de estado del tema contrario se leen mejor sobre este fondo */
+    color: color-mix(in srgb, var(--toast-color) 70%, var(--content-bg));
+  }
+
+  &__body {
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  &__title {
+    margin: 0 0 0.1rem;
+    font-weight: 600;
+  }
+
+  &__text {
+    margin: 0;
+    opacity: 0.85;
+  }
+
+  &__action,
+  &__close {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  &__action {
+    align-self: center;
+    padding: 0.35rem 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    white-space: nowrap;
+
+    &:hover {
+      color: var(--content-highlight);
+    }
+  }
+
+  &__close {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    opacity: 0.7;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  &__timer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--toast-color);
+    transform-origin: left;
+    animation: toast-timer linear forwards;
+  }
+
+  &:hover &__timer,
+  &:focus-within &__timer {
+    animation-play-state: paused;
+  }
+}
+
+:host-context([data-theme='dark']) .toast__action:hover {
+  color: inherit;
+  text-decoration-thickness: 2px;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@keyframes toast-timer {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .toast.is-leaving {
+    animation: none;
+    transform: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .toast__timer {
+    display: none;
+  }
+}

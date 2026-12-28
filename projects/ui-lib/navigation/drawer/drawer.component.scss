@@ -1,0 +1,182 @@
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  justify-content: flex-end;
+
+  &[data-position='left'] {
+    justify-content: flex-start;
+  }
+
+  &[data-position='bottom'] {
+    align-items: flex-end;
+  }
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background: var(--content-overlay);
+    animation: drawer-fade 0.28s ease both;
+  }
+
+  &__panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: var(--drawer-size);
+    height: 100%;
+    background: var(--modal-bg);
+    color: var(--text-primary);
+    box-shadow: -12px 0 40px -20px rgba(0, 0, 0, 0.5);
+    animation: drawer-in-right 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &[data-position='left'] &__panel {
+    border-right: 4px solid var(--text-primary);
+    animation-name: drawer-in-left;
+  }
+
+  &[data-position='right'] &__panel {
+    border-left: 4px solid var(--text-primary);
+  }
+
+  &[data-position='bottom'] &__panel {
+    width: 100%;
+    height: var(--drawer-size);
+    max-height: 90vh;
+    border-top: 4px solid var(--text-primary);
+    animation-name: drawer-in-bottom;
+  }
+
+  &.is-closing &__backdrop {
+    animation: drawer-fade-out 0.28s ease both;
+  }
+
+  &.is-closing &__panel {
+    animation: drawer-out-right 0.28s cubic-bezier(0.64, 0, 0.78, 0) both;
+  }
+
+  &.is-closing[data-position='left'] &__panel {
+    animation-name: drawer-out-left;
+  }
+
+  &.is-closing[data-position='bottom'] &__panel {
+    animation-name: drawer-out-bottom;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.25rem 1rem 1.5rem;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--font-titles);
+    font-size: 1.85rem;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  &__close {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 4px solid var(--border-primary);
+    background: transparent;
+    color: var(--close-btn);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--modal-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  &__body {
+    flex: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  &__footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--divider);
+
+    &:empty {
+      display: none;
+    }
+  }
+}
+
+@keyframes drawer-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes drawer-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes drawer-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes drawer-in-bottom {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes drawer-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes drawer-out-right {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes drawer-out-left {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes drawer-out-bottom {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer__panel,
+  .drawer__backdrop,
+  .drawer.is-closing .drawer__panel,
+  .drawer.is-closing .drawer__backdrop {
+    animation-duration: 0.01ms;
+  }
+}

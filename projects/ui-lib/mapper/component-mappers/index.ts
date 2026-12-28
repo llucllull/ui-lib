@@ -23,6 +23,27 @@ export * from './media-intro.mapper';
 export * from './columns-media-stacked.mapper';
 export * from './mosaic-grid.mapper';
 export * from './text-mosaic-hero.mapper';
+export * from './cta-footer.mapper';
+export * from './header-centered.mapper';
+export * from './header-minimal.mapper';
+export * from './header-compact.mapper';
+export * from './header-links.mapper';
+export * from './info-modal.mapper';
+export * from './gallery-modal.mapper';
+export * from './video-modal.mapper';
+export * from './timeline.mapper';
+export * from './work-list.mapper';
+export * from './feature-grid.mapper';
+export * from './text-block.mapper';
+export * from './bento-grid.mapper';
+export * from './image-block.mapper';
+export * from './showcase-grid.mapper';
+export * from './image-scroll.mapper';
+export * from './partners-section.mapper';
+export * from './caos-scroll.mapper';
+export * from './alert.mapper';
+export * from './empty-state.mapper';
+export * from './breadcrumbs.mapper';
 
 import { map404 } from './404.mapper';
 import { mapCategoryProgress } from './category-progress.mapper';
@@ -48,6 +69,26 @@ import { mapMediaIntro } from './media-intro.mapper';
 import { mapColumnsMediaStacked } from './columns-media-stacked.mapper';
 import { mapMosaicGrid } from './mosaic-grid.mapper';
 import { mapTextMosaicHero } from './text-mosaic-hero.mapper';
+import { mapCtaFooter } from './cta-footer.mapper';
+import { mapHeaderCentered } from './header-centered.mapper';
+import { mapHeaderMinimal } from './header-minimal.mapper';
+import { mapHeaderCompact } from './header-compact.mapper';
+import { mapInfoModal } from './info-modal.mapper';
+import { mapGalleryModal } from './gallery-modal.mapper';
+import { mapVideoModal } from './video-modal.mapper';
+import { mapTimeline } from './timeline.mapper';
+import { mapWorkList } from './work-list.mapper';
+import { mapFeatureGrid } from './feature-grid.mapper';
+import { mapTextBlock } from './text-block.mapper';
+import { mapBentoGrid } from './bento-grid.mapper';
+import { mapImageBlock } from './image-block.mapper';
+import { mapShowcaseGrid } from './showcase-grid.mapper';
+import { mapImageScroll } from './image-scroll.mapper';
+import { mapPartnersSection } from './partners-section.mapper';
+import { mapCaosScroll } from './caos-scroll.mapper';
+import { mapAlert } from './alert.mapper';
+import { mapEmptyState } from './empty-state.mapper';
+import { mapBreadcrumbs } from './breadcrumbs.mapper';
 
 export const componentMappers: Record<string, (props: any, cdn?: string) => any> = {
     'hero-section': mapHeroSection,
@@ -74,4 +115,24 @@ export const componentMappers: Record<string, (props: any, cdn?: string) => any>
     'columns-media-stacked': mapColumnsMediaStacked,
     'mosaic-grid': mapMosaicGrid,
     'text-mosaic-hero': mapTextMosaicHero,
+    'cta-footer': mapCtaFooter,
+    'header-centered': mapHeaderCentered,
+    'header-minimal': mapHeaderMinimal,
+    'header-compact': mapHeaderCompact,
+    'info-modal': mapInfoModal,
+    'gallery-modal': mapGalleryModal,
+    'video-modal': mapVideoModal,
+    'timeline': mapTimeline,
+    'work-list': mapWorkList,
+    'feature-grid': mapFeatureGrid,
+    'text-block': mapTextBlock,
+    'bento-grid': mapBentoGrid,
+    'image-block': mapImageBlock,
+    'showcase-grid': mapShowcaseGrid,
+    'image-scroll': mapImageScroll,
+    'partners-section': mapPartnersSection,
+    'caos-scroll': mapCaosScroll,
+    'alert': mapAlert,
+    'empty-state': mapEmptyState,
+    'breadcrumbs': mapBreadcrumbs,
 };

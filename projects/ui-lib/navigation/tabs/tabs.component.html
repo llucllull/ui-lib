@@ -1,0 +1,30 @@
+<div class="tabs" [attr.data-variant]="variant">
+  <div class="tabs__list" role="tablist" [attr.aria-label]="label" (keydown)="onKeydown($event)">
+    @for (tab of tabs(); track $index; let i = $index) {
+      <button
+        #tabButton
+        type="button"
+        role="tab"
+        class="tabs__tab"
+        [id]="tabId(i)"
+        [class.is-active]="active() === i"
+        [attr.aria-selected]="active() === i"
+        [attr.aria-controls]="panelId(i)"
+        [attr.tabindex]="active() === i ? 0 : -1"
+        [disabled]="tab.disabled"
+        (click)="select(i)"
+      >
+        {{ tab.label }}
+      </button>
+    }
+    <span class="tabs__indicator" aria-hidden="true" [style.transform]="'translateX(' + indicator().left + 'px)'" [style.width.px]="indicator().width"></span>
+  </div>
+
+  @for (tab of tabs(); track $index; let i = $index) {
+    @if (active() === i) {
+      <div class="tabs__panel" role="tabpanel" [id]="panelId(i)" [attr.aria-labelledby]="tabId(i)" tabindex="0">
+        <ng-container *ngTemplateOutlet="tab.content"></ng-container>
+      </div>
+    }
+  }
+</div>

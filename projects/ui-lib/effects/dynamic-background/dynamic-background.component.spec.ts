@@ -46,7 +46,14 @@ vi.mock('three', () => {
       this.z = attribute.getZ(index);
       return this;
     });
-    normalize = vi.fn(() => this);
+    // normalize real: si este mock llega a otro spec (pasa en CI según cómo se repartan los ficheros), las cuentas siguen cuadrando
+    normalize = vi.fn(() => {
+      const length = Math.hypot(this.x, this.y, this.z) || 1;
+      this.x /= length;
+      this.y /= length;
+      this.z /= length;
+      return this;
+    });
     multiplyScalar = vi.fn((scalar: number) => {
       this.x *= scalar;
       this.y *= scalar;

@@ -1,0 +1,48 @@
+@use '../../../ui-lib/src/lib/styles/abstracts' as *;
+
+:host {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+
+  @include respond-max(xs) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.timeline-item__period {
+  grid-column: 1;
+  margin: 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  opacity: 0.75;
+}
+
+.timeline-item__body {
+  grid-column: 2;
+  max-width: 62ch;
+
+  @include respond-max(xs) {
+    grid-column: 1;
+  }
+}
+
+.timeline-item__title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-base);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.timeline-item__subtitle {
+  font-weight: 500;
+}
+
+.timeline-item__text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}

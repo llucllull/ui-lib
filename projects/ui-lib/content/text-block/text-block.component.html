@@ -1,0 +1,30 @@
+<section class="text-block main-grid col-span-full" [class.is-quote]="variant === 'quote'">
+  @if (text) {
+    @if (variant === 'quote') {
+      <figure class="text-block__figure col-span-full md:col-span-10">
+        <span class="text-block__mark" aria-hidden="true">“</span>
+        <blockquote class="text-block__text">
+          @if (reveal) {
+            <p scrollTextReveal>{{ text }}</p>
+          } @else {
+            <p>{{ text }}</p>
+          }
+        </blockquote>
+        @if (author) {
+          <figcaption class="text-block__caption">
+            <span class="text-block__author">{{ author }}</span>
+            @if (role) {
+              <span class="text-block__role">{{ role }}</span>
+            }
+          </figcaption>
+        }
+      </figure>
+    } @else {
+      @if (reveal) {
+        <p class="text-block__text col-span-full md:col-span-9" scrollTextReveal>{{ text }}</p>
+      } @else {
+        <p class="text-block__text col-span-full md:col-span-9">{{ text }}</p>
+      }
+    }
+  }
+</section>

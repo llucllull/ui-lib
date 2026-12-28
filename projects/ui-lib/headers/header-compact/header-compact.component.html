@@ -1,0 +1,76 @@
+<header class="header-compact col-span-full">
+  @if (modalItems.length) {
+    <button
+      type="button"
+      class="header-compact__segment header-compact__menu"
+      aria-label="Open nav"
+      [attr.aria-expanded]="isMenuOpen"
+      (click)="toggleMenu()"
+    >
+      <ui-icon name="menu" [size]="18" color="currentColor"></ui-icon>
+    </button>
+  }
+
+  <div class="header-compact__segment header-compact__main">
+    <a
+      class="header-compact__brand"
+      [href]="homeLink?.url ?? '/'"
+      [linkType]="homeLink?.linkType"
+      [attr.aria-label]="logoText || logo?.alt || homeLink?.label"
+    >
+      @if (logo) {
+        <img class="header-compact__logo" [src]="logo.url" alt="" />
+      }
+      @if (logoText) {
+        <span class="header-compact__wordmark">{{ logoText }}</span>
+      }
+    </a>
+    @if (badge) {
+      <span class="header-compact__badge">{{ badge }}</span>
+    }
+
+    @if (navItems?.length) {
+      <nav class="header-compact__nav" aria-label="Principal">
+        <ul>
+          @for (item of navItems; track item.label) {
+            <li>
+              <a [href]="item.url" [linkType]="item.linkType">{{ item.label }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+    }
+  </div>
+
+  @if (secondaryAction) {
+    <a
+      class="header-compact__segment header-compact__secondary"
+      [href]="secondaryAction.url"
+      [linkType]="secondaryAction.linkType"
+    >
+      @if (secondaryAction.icon) {
+        <ui-icon [name]="secondaryAction.icon" [size]="15" color="currentColor"></ui-icon>
+      }
+      {{ secondaryAction.label }}
+    </a>
+  }
+
+  @if (cta) {
+    <a class="header-compact__segment header-compact__cta" [href]="cta.url" [linkType]="cta.linkType">
+      @if (cta.icon) {
+        <ui-icon [name]="cta.icon" [size]="16" color="currentColor"></ui-icon>
+      }
+      {{ cta.label }}
+    </a>
+  }
+</header>
+
+@if (isMenuOpen || isMenuClosing) {
+  <lib-nav-modal
+    [navItems]="modalItems"
+    [socialItems]="socialItems"
+    [closing]="isMenuClosing"
+    (close)="closeMenu()"
+    (transitionend)="finishMenuClose($event)"
+  ></lib-nav-modal>
+}

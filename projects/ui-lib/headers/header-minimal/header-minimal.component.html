@@ -1,0 +1,49 @@
+<header class="header-minimal col-span-full" headerScroll [scrollThreshold]="40">
+  <a
+    class="header-minimal__brand"
+    [href]="homeLink?.url ?? '/'"
+    [linkType]="homeLink?.linkType"
+    [attr.aria-label]="logoText || logo?.alt || homeLink?.label"
+  >
+    @if (logo) {
+      <img class="header-minimal__logo is-light" [src]="logo.url" alt="" />
+    }
+    @if (logoDark ?? logo; as darkLogo) {
+      <img class="header-minimal__logo is-dark" [src]="darkLogo.url" alt="" />
+    }
+    @if (logoText) {
+      <span class="header-minimal__wordmark">{{ logoText }}</span>
+    }
+  </a>
+
+  @if (navItems?.length) {
+    <nav class="header-minimal__nav" aria-label="Principal">
+      <ul>
+        @for (item of navItems; track item.label) {
+          <li>
+            <a [href]="item.url" [linkType]="item.linkType">{{ item.label }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <button
+      type="button"
+      class="header-minimal__menu"
+      [attr.aria-expanded]="isMenuOpen"
+      (click)="toggleMenu()"
+    >
+      {{ menuLabel }}
+    </button>
+  }
+</header>
+
+@if (isMenuOpen || isMenuClosing) {
+  <lib-nav-modal
+    [navItems]="modalItems"
+    [socialItems]="socialItems"
+    [closing]="isMenuClosing"
+    (close)="closeMenu()"
+    (transitionend)="finishMenuClose($event)"
+  ></lib-nav-modal>
+}

@@ -2,6 +2,100 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.43.0] - 2026-12-28
+
+### Added
+
+- new `@lluc_llull/ui-lib/navigation` entry point
+- `lib-pagination` and `paginationRange`: page buttons with ellipsis and a fixed number of slots; emits `pageChange`
+- `lib-breadcrumbs`: trail with `aria-current` on the last crumb; collapses the middle crumbs past `maxItems`
+- `lib-tabs` and `lib-tab`: WAI-ARIA tabs with arrow/Home/End keys, roving tabindex, lazy panels, sliding indicator, `underline` and `boxed` variants
+- `lib-stepper`: horizontal or vertical process steps with done/current states and optional navigation back
+- `lib-scroll-nav`: on-page index that tracks the section being read and the reading progress; sticky list on desktop, horizontal bar on mobile
+- `lib-drawer`: left, right or bottom panel with focus trap, scroll lock, Escape/backdrop close and exit animation
+- mapper `breadcrumbs`
+
+### Changed
+
+- publish workflow builds with `tsconfig.lib.prod.json`, the same TypeScript settings as `ng build`
+
+### Fixed
+
+- `lib-header-centered` no longer uses `Array.prototype.flatMap`, which broke the publish build (ng-packagr compiles with a pre-ES2019 `lib`)
+
+## [0.42.0] - 2026-12-28
+
+### Added
+
+- `lib-alert`: inline message in four states; `role=alert` for warning/error and `role=status` for info/success; dismissible; projected content
+- `ToastService` and `lib-toast-container`: signal-based toast queue with auto-dismiss, pause on hover/focus, actions, a max stack and a persistent live region; errors stay until dismissed
+- `lib-snackbar`: single bottom message with an action (undo), controlled by `open` / `closed`
+- `lib-loader`: `squares`, `dots` and `bar` indeterminate loaders, plus a `counter` page loader (huge percentage, simulated or real progress, curtain exit and `done` output)
+- `lib-skeleton`: `text`, `rect`, `circle` and `card` placeholders with shimmer
+- `lib-status-badge`: status label with a coloured square, optional live pulse
+- `lib-progress-bar`: accessible progress bar, indeterminate or segmented
+- `lib-empty-state`: empty view with icon, title, text and a link or button action
+- `lib-error-boundary`: swaps its content for a retry fallback when `error` is set, with optional technical details
+- `lib-state-overlay`: loading / error / empty / success layer over content, which stays in place, dimmed and `inert`
+- mappers `alert` and `empty-state`
+- theme tokens `--status-info`, `--status-success`, `--status-warning`, `--status-error` and `--status-neutral` in both themes; `UiLibFeedbackVariant` type and `UI_LIB_FEEDBACK_ICONS` in interfaces; `visually-hidden` mixin
+
+## [0.41.0] - 2026-12-28
+
+### Added
+
+- `lib-bento-grid`: stat cards in four tones and three sizes (`regular`, `wide`, `tall`), numbers count up on view, optional button
+- `lib-image-block`: asymmetric mosaic mixing big-number cards and image cards; fixed composition for the first six items
+- `lib-showcase-grid`: projects in alternating 7 + 5 columns with a staggered offset; the whole card is clickable
+- `lib-image-scroll`: step list with a sticky image that switches as each step crosses the middle of the screen; inline images on mobile
+- `lib-partners-section`: partner logos as a ruled grid or a marquee (pauses on hover, static with reduced motion), greyscale until hover
+- `lib-caos-scroll`: central headline with up to ten scattered images drifting at different speeds on scroll
+- `countUp` directive and `parseCountUp`: counts from 0 to the number in a text when it enters the viewport; final value kept in `aria-label`
+- mappers `bento-grid`, `image-block`, `showcase-grid`, `image-scroll`, `partners-section` and `caos-scroll`
+- storybook: fictional partner logos (`partnerLogos` mock)
+
+## [0.40.0] - 2026-12-28
+
+### Added
+
+- `lib-timeline` and `lib-timeline-item`: career timeline with period, marker-highlighted role, company and text; sticky image on the left; `highlight` and `plain` variants
+- `lib-work-list`: numbered list of projects with large titles and an image preview that follows the cursor (mouse only, off with reduced motion)
+- `lib-feature-grid`: features in columns split by vertical rules, with optional icon, tag and link (the whole column is clickable)
+- `lib-text-block`: large text revealed on scroll, plus a `quote` variant with author and role
+- mappers `timeline`, `work-list`, `feature-grid` and `text-block`
+
+### Fixed
+
+- dark theme: `--text-primary-raw` held the light theme values, so `--text-primary-10…90` were dark on a dark background
+- `HeaderCentered / DropdownOpen` story no longer fails on mobile, where the dropdown is not rendered
+
+## [0.39.0] - 2026-12-28
+
+### Added
+
+- `lib-info-modal`: centred dialog with icon, HTML text and actions; emits `close`, `closed` and `action`
+- `lib-gallery-modal`: full-screen image viewer with counter, thumbnails, arrows, keyboard and swipe
+- `lib-video-modal`: full-screen player for YouTube (youtube-nocookie), Vimeo (dnt) and video files; other URLs are not embedded
+- `focusTrap` directive: moves and keeps focus inside, Escape output, scroll lock and focus restore
+- mappers `info-modal`, `gallery-modal` and `video-modal`
+- `ui-icon`: `check`, `circle-check`, `circle-alert`, `triangle-alert`, `search`, `refresh-cw`, `inbox`, `plus`, `minus` and `external-link`
+
+## [0.38.0] - 2026-12-28
+
+### Added
+
+- `lib-cta-footer`: closing footer with a call to action, link columns and a full-width wordmark cropped by the bottom edge
+- `lib-header-centered`: navigation centred in a pill, with dropdowns for links that have `children`, a secondary link and a CTA
+- `lib-header-minimal`: brand and links only; a background and bottom rule appear on scroll
+- `lib-header-compact`: floating dark bar split into segments (menu, brand + badge + links, secondary action, highlighted CTA)
+- mappers `cta-footer`, `header-centered`, `header-minimal` and `header-compact`, plus `mapHeaderLinks` (accepts `navigation` or CMS `links` with `children`)
+- `ui-icon`: `menu`, `x`, `chevron-down`, `chevron-left`, `chevron-right`, `play`, `ticket` and `info`
+- stories, interaction tests and specs for the new components
+
+### Changed
+
+- storybook preview loads Bebas Neue and Inter, the fonts behind `--font-titles` and `--font-base`
+
 ## [0.37.6] - 2026-12-28
 
 ### Added

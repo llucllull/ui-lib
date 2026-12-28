@@ -56,7 +56,7 @@
 
   // Texts
   --text-primary: #e2e8f0;
-  --text-primary-raw: 30, 37, 48;
+  --text-primary-raw: 226, 232, 240;
   --text-primary-10: rgba(var(--text-primary-raw), 0.1);
   --text-primary-20: rgba(var(--text-primary-raw), 0.2);
   --text-primary-30: rgba(var(--text-primary-raw), 0.3);
@@ -160,4 +160,11 @@
   --button-header-bg-hover: rgba(226, 232, 240, 0.06);
   --button-header-bg-scrolled-hover: #ffb300b9;
   --button-header-text-hover: var(--text-primary);
+
+  // Estados (alertas, toasts, badges)
+  --status-info: #60a5fa;
+  --status-success: #4ade80;
+  --status-warning: #fbbf24;
+  --status-error: #f87171;
+  --status-neutral: #94a3b8;
 }

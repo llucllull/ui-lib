@@ -1,0 +1,76 @@
+@use '../../../ui-lib/src/lib/styles/abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.alert {
+  --alert-color: var(--status-info);
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.875rem;
+  padding: 1rem 1rem 1rem 1.125rem;
+  border-left: 4px solid var(--alert-color);
+  background: color-mix(in srgb, var(--alert-color) 9%, var(--content-bg));
+  color: var(--text-primary);
+
+  &[data-variant='success'] { --alert-color: var(--status-success); }
+  &[data-variant='warning'] { --alert-color: var(--status-warning); }
+  &[data-variant='error'] { --alert-color: var(--status-error); }
+
+  &__icon {
+    display: flex;
+    margin-top: 0.1rem;
+    color: var(--alert-color);
+  }
+
+  &__body {
+    font-size: 0.95rem;
+    line-height: 1.5;
+
+    ::ng-deep a {
+      color: inherit;
+      font-weight: 600;
+      text-underline-offset: 0.15em;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  &__text {
+    margin: 0;
+    color: var(--text-primary-80);
+  }
+
+  &__title + &__text {
+    margin-top: 0.15rem;
+  }
+
+  &__close {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin: -0.35rem -0.35rem 0 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-primary-70);
+    cursor: pointer;
+
+    &:hover {
+      background: color-mix(in srgb, var(--alert-color) 14%, transparent);
+      color: var(--text-primary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 1px;
+    }
+  }
+}

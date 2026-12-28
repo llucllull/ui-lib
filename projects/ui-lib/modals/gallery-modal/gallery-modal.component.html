@@ -1,0 +1,72 @@
+<div
+  class="gallery-modal"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="text.gallery"
+  focusTrap
+  (focusTrapEscape)="close.emit()"
+  (transitionend)="onTransitionEnd($event)"
+>
+  <div class="gallery-modal__bar">
+    @if (images.length) {
+      <p class="gallery-modal__counter" aria-live="polite">
+        <span>{{ pad(index + 1) }}</span>
+        <span class="gallery-modal__counter-total">/ {{ pad(images.length) }}</span>
+      </p>
+    }
+    <button type="button" class="gallery-modal__icon-btn" [attr.aria-label]="text.close" (click)="close.emit()">
+      <ui-icon name="x" [size]="22" color="currentColor"></ui-icon>
+    </button>
+  </div>
+
+  <div class="gallery-modal__stage" (pointerdown)="onPointerDown($event)" (pointerup)="onPointerUp($event)">
+    @if (images.length > 1) {
+      <button type="button" class="gallery-modal__icon-btn gallery-modal__nav is-prev" [attr.aria-label]="text.previous" (click)="previous()">
+        <ui-icon name="chevron-left" [size]="26" color="currentColor"></ui-icon>
+      </button>
+    }
+
+    @for (image of current ? [current] : []; track index) {
+      <figure class="gallery-modal__figure">
+        @if (image.publicId) {
+          <ui-image class="gallery-modal__image" [publicId]="image.publicId" [eager]="true"></ui-image>
+        } @else {
+          <img class="gallery-modal__image" [src]="image.url" [alt]="image.alt" draggable="false" />
+        }
+      </figure>
+    }
+
+    @if (images.length > 1) {
+      <button type="button" class="gallery-modal__icon-btn gallery-modal__nav is-next" [attr.aria-label]="text.next" (click)="next()">
+        <ui-icon name="chevron-right" [size]="26" color="currentColor"></ui-icon>
+      </button>
+    }
+  </div>
+
+  <div class="gallery-modal__footer">
+    <p class="gallery-modal__caption">{{ caption }}</p>
+
+    @if (images.length > 1) {
+      <ol class="gallery-modal__thumbs">
+        @for (image of images; track $index) {
+          <li>
+            <button
+              type="button"
+              class="gallery-modal__thumb"
+              [class.is-active]="$index === index"
+              [attr.aria-label]="(image.alt || text.gallery) + ' ' + ($index + 1)"
+              [attr.aria-current]="$index === index ? 'true' : null"
+              (click)="go($index)"
+            >
+              @if (image.publicId) {
+                <ui-image [publicId]="image.publicId"></ui-image>
+              } @else {
+                <img [src]="image.url" alt="" loading="lazy" />
+              }
+            </button>
+          </li>
+        }
+      </ol>
+    }
+  </div>
+</div>

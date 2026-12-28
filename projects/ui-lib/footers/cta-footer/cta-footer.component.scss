@@ -1,0 +1,169 @@
+@use '../../../ui-lib/src/lib/styles/abstracts' as *;
+
+.cta-footer {
+  /* full bleed, como el resto de footers */
+  margin-inline: calc(-50vw + 50%);
+  padding-inline: calc(50vw - 50%);
+  overflow: hidden;
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+
+  &__inner {
+    width: 100%;
+    padding-block: clamp(3rem, 8vw, 6rem) clamp(1rem, 2vw, 1.5rem);
+    row-gap: 3rem;
+  }
+
+  &__title {
+    margin: 0;
+    max-width: 22ch;
+    font-family: var(--font-base);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    white-space: pre-line;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 2rem;
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem 1.1rem;
+    border: 1px solid currentColor;
+    color: var(--footer-links);
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+
+    &-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 1.1rem;
+      height: 1.1rem;
+      background: currentColor;
+
+      ui-icon {
+        color: var(--footer-bg);
+      }
+    }
+
+    &:hover {
+      background-color: var(--footer-links);
+      color: var(--footer-bg);
+
+      .cta-footer__button-mark ui-icon {
+        color: var(--footer-links);
+      }
+    }
+  }
+
+  &__link {
+    color: var(--footer-links);
+    font-size: 0.95rem;
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease;
+
+    &:hover {
+      background-size: 100% 1px;
+    }
+  }
+
+  &__button,
+  &__link,
+  &__list a {
+    &:focus-visible {
+      outline: 2px solid var(--footer-links-hover);
+      outline-offset: 4px;
+    }
+  }
+
+  &__legal {
+    margin: 2.5rem 0 0;
+    color: var(--footer-text);
+    font-size: 0.8rem;
+    opacity: 0.6;
+  }
+
+  &__columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    gap: 2.5rem 1.5rem;
+  }
+
+  &__column-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 1.25rem;
+    font-family: var(--font-titles);
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+
+    /* el cuadrado de la lib como marcador */
+    &::before {
+      content: '';
+      width: 0.55em;
+      height: 0.55em;
+      background: currentColor;
+    }
+  }
+
+  &__list {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    a {
+      color: var(--footer-links);
+      font-size: 0.95rem;
+      text-decoration: none;
+      opacity: 0.75;
+      transition:
+        opacity 0.2s ease,
+        color 0.2s ease;
+
+      &:hover {
+        color: var(--footer-links-hover);
+        opacity: 1;
+      }
+    }
+  }
+
+  &__wordmark {
+    width: 100%;
+    /* el margen negativo del texto deja la parte baja de las letras fuera */
+    overflow: hidden;
+
+    &-text {
+      display: block;
+      width: max-content;
+      /* line-height 1 deja aire arriba; el margen negativo recorta solo la base */
+      margin-bottom: -0.3em;
+      padding-top: 0.05em;
+      font-family: var(--font-titles);
+      font-size: clamp(4rem, 22vw, 26rem);
+      line-height: 1;
+      white-space: nowrap;
+      color: var(--footer-text);
+      user-select: none;
+    }
+  }
+}
