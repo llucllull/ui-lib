@@ -13,6 +13,12 @@ All notable changes to this project will be documented in this file.
 - mappers `cta-footer`, `header-centered`, `header-minimal` and `header-compact`, plus `mapHeaderLinks` (accepts `navigation` or CMS `links` with `children`)
 - `ui-icon`: `menu`, `x`, `chevron-down`, `chevron-left`, `chevron-right`, `play`, `ticket` and `info`
 - stories, interaction tests and specs for the new components
+- `lib-info-modal`: centred dialog with icon, HTML text and actions; emits `close`, `closed` and `action`
+- `lib-gallery-modal`: full-screen image viewer with counter, thumbnails, arrows, keyboard and swipe
+- `lib-video-modal`: full-screen player for YouTube (youtube-nocookie), Vimeo (dnt) and video files; other URLs are not embedded
+- `focusTrap` directive: moves and keeps focus inside, Escape output, scroll lock and focus restore
+- mappers `info-modal`, `gallery-modal` and `video-modal`
+- `ui-icon`: `check`, `circle-check`, `circle-alert`, `triangle-alert`, `search`, `refresh-cw`, `inbox`, `plus`, `minus` and `external-link`
 
 ### Changed
 

@@ -1,0 +1,37 @@
+<div
+  class="video-modal"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-labelledby]="title ? titleId : null"
+  [attr.aria-label]="title ? null : closeLabel"
+  focusTrap
+  (focusTrapEscape)="close.emit()"
+  (transitionend)="onTransitionEnd($event)"
+  (click)="close.emit()"
+>
+  <button type="button" class="video-modal__close" [attr.aria-label]="closeLabel" (click)="close.emit(); $event.stopPropagation()">
+    <ui-icon name="x" [size]="22" color="currentColor"></ui-icon>
+  </button>
+
+  <div class="video-modal__content" (click)="$event.stopPropagation()">
+    <div class="video-modal__frame">
+      @if (safeEmbedUrl) {
+        <iframe
+          [src]="safeEmbedUrl"
+          [title]="title || 'Vídeo'"
+          allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      } @else if (fileSrc) {
+        <video [src]="fileSrc" [attr.poster]="poster?.url" controls autoplay playsinline></video>
+      } @else {
+        <p class="video-modal__empty">{{ unsupportedText }}</p>
+      }
+    </div>
+
+    @if (title) {
+      <h2 class="video-modal__title" [id]="titleId">{{ title }}</h2>
+    }
+  </div>
+</div>

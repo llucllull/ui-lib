@@ -28,6 +28,9 @@ export * from './header-centered.mapper';
 export * from './header-minimal.mapper';
 export * from './header-compact.mapper';
 export * from './header-links.mapper';
+export * from './info-modal.mapper';
+export * from './gallery-modal.mapper';
+export * from './video-modal.mapper';
 
 import { map404 } from './404.mapper';
 import { mapCategoryProgress } from './category-progress.mapper';
@@ -57,6 +60,9 @@ import { mapCtaFooter } from './cta-footer.mapper';
 import { mapHeaderCentered } from './header-centered.mapper';
 import { mapHeaderMinimal } from './header-minimal.mapper';
 import { mapHeaderCompact } from './header-compact.mapper';
+import { mapInfoModal } from './info-modal.mapper';
+import { mapGalleryModal } from './gallery-modal.mapper';
+import { mapVideoModal } from './video-modal.mapper';
 
 export const componentMappers: Record<string, (props: any, cdn?: string) => any> = {
     'hero-section': mapHeroSection,
@@ -87,4 +93,7 @@ export const componentMappers: Record<string, (props: any, cdn?: string) => any>
     'header-centered': mapHeaderCentered,
     'header-minimal': mapHeaderMinimal,
     'header-compact': mapHeaderCompact,
+    'info-modal': mapInfoModal,
+    'gallery-modal': mapGalleryModal,
+    'video-modal': mapVideoModal,
 };
