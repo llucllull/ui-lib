@@ -203,3 +203,20 @@ export const contactFormTexts = {
     lengthError: 'El contenido supera la longitud permitida.',
     invalidError: 'Revisa este campo.',
 };
+
+/* -------------------------------------------------------------------------- */
+/*                         Relleno para stories de headers                    */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Contenido de relleno para las stories de headers: permite hacer scroll y ver
+ * el estado fijo del header sobre fondos claros, oscuros e imágenes.
+ */
+export const headerPageFiller = `
+  <section class="col-span-full" style="min-height: 70vh; display: grid; align-content: end; padding-block: 4rem;">
+    <p class="pretitle">Contenido de ejemplo</p>
+    <h1 class="title" style="font-size: clamp(3rem, 8vw, 7rem); margin: 0;">Haz scroll para ver el header fijo</h1>
+  </section>
+  <section class="col-span-full" style="min-height: 80vh; background: var(--footer-bg); margin-inline: calc(-50vw + 50%);"></section>
+  <section class="col-span-full" style="min-height: 80vh;"></section>
+`;

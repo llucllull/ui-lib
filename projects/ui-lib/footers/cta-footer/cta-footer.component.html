@@ -1,0 +1,56 @@
+<footer class="cta-footer col-span-full">
+  <div class="cta-footer__inner main-grid">
+    <div class="cta-footer__pitch col-span-full md:col-span-5">
+      @if (title) {
+        <h2 class="cta-footer__title">{{ title }}</h2>
+      }
+
+      @if (actions?.length) {
+        <div class="cta-footer__actions">
+          @if (primaryAction; as action) {
+            <a class="cta-footer__button" [href]="action.url" [linkType]="action.linkType">
+              <span class="cta-footer__button-mark" aria-hidden="true">
+                @if (action.icon) {
+                  <ui-icon [name]="action.icon" [size]="14" color="currentColor"></ui-icon>
+                }
+              </span>
+              {{ action.label }}
+            </a>
+          }
+          @for (action of secondaryActions; track action.url) {
+            <a class="cta-footer__link" [href]="action.url" [linkType]="action.linkType">{{ action.label }}</a>
+          }
+        </div>
+      }
+
+      @if (legal) {
+        <p class="cta-footer__legal">{{ legal }}</p>
+      }
+    </div>
+
+    @if (columns?.length) {
+      <nav class="cta-footer__columns col-span-full md:col-span-6 md:col-start-7" aria-label="Footer">
+        @for (column of columns; track $index) {
+          <div class="cta-footer__column">
+            @if (column.title) {
+              <h3 class="cta-footer__column-title">{{ column.title }}</h3>
+            }
+            <ul class="cta-footer__list">
+              @for (item of column.items; track item.url + item.label) {
+                <li>
+                  <a [href]="item.url" [linkType]="item.linkType">{{ item.label }}</a>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </nav>
+    }
+  </div>
+
+  @if (wordmark) {
+    <div class="cta-footer__wordmark" aria-hidden="true">
+      <span #wordmarkEl class="cta-footer__wordmark-text">{{ wordmark }}</span>
+    </div>
+  }
+</footer>
