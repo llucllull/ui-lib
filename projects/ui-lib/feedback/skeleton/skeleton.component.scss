@@ -1,0 +1,65 @@
+:host {
+  display: block;
+}
+
+.skeleton {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--text-primary-10);
+
+  /* brillo que recorre el hueco */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, var(--text-primary-10), transparent);
+    transform: translateX(-100%);
+    animation: skeleton-shimmer 1.6s ease-in-out infinite;
+  }
+
+  &.is-line {
+    height: 0.85em;
+  }
+
+  &.is-title {
+    width: 55%;
+    height: 1.4em;
+  }
+
+  &.is-circle {
+    border-radius: 50%;
+    aspect-ratio: 1;
+  }
+
+  &.is-media {
+    aspect-ratio: 4 / 3;
+  }
+
+  &__lines,
+  &__card {
+    display: grid;
+    gap: 0.6em;
+  }
+
+  &__card {
+    gap: 0.75rem;
+
+    .is-media {
+      margin-bottom: 0.5rem;
+    }
+  }
+}
+
+@keyframes skeleton-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+    opacity: 0;
+  }
+}

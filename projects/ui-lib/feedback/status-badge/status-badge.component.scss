@@ -1,0 +1,56 @@
+:host {
+  display: inline-flex;
+}
+
+.status-badge {
+  --badge-color: var(--status-neutral);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.65rem 0.3rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--badge-color) 35%, transparent);
+  background: color-mix(in srgb, var(--badge-color) 10%, transparent);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+
+  &[data-status='info'] { --badge-color: var(--status-info); }
+  &[data-status='success'] { --badge-color: var(--status-success); }
+  &[data-status='warning'] { --badge-color: var(--status-warning); }
+  &[data-status='error'] { --badge-color: var(--status-error); }
+
+  &__dot {
+    position: relative;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--badge-color);
+  }
+
+  &.is-live &__dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--badge-color);
+    animation: badge-pulse 1.6s ease-out infinite;
+  }
+}
+
+@keyframes badge-pulse {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-badge.is-live .status-badge__dot::after {
+    animation: none;
+  }
+}
