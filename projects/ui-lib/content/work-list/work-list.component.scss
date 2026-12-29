@@ -47,11 +47,17 @@
     }
   }
 
-  &__index {
-    display: block;
-    margin-bottom: 0.75rem;
-    font-size: 0.75rem;
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0 0 0.75rem;
+    font-size: 0.8rem;
     font-variant-numeric: tabular-nums;
+    color: var(--text-primary-60);
+  }
+
+  &__index {
     color: var(--text-primary-50);
   }
 

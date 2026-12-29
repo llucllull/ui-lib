@@ -6,6 +6,7 @@ export const mapWorkList: ComponentMapperFn = (props, cdn) => ({
     intro: props?.texts?.text,
     items: (props?.items ?? []).map((item: any) => ({
         title: item?.texts?.title ?? '',
+        meta: item?.texts?.meta,
         text: item?.texts?.text,
         link: mapButtons(item?.buttons)[0],
         image: mapImage(item?.multimedia?.image, cdn) ?? undefined,

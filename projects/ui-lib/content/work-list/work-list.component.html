@@ -12,7 +12,12 @@
     <ol class="work-list__items col-span-full md:col-span-6 md:col-start-7" (pointermove)="onMove($event)" (pointerleave)="onLeave()">
       @for (item of items; track item.title; let i = $index) {
         <li class="work-list__item" (pointerenter)="onEnter(i)">
-          <span class="work-list__index" aria-hidden="true">{{ pad(i) }}</span>
+          <p class="work-list__meta">
+            <span class="work-list__index" aria-hidden="true">{{ pad(i) }}</span>
+            @if (item.meta) {
+              <span>{{ item.meta }}</span>
+            }
+          </p>
           @if (item.link?.url) {
             <a class="work-list__name" [href]="item.link!.url" [linkType]="item.link!.linkType">
               {{ item.title }}

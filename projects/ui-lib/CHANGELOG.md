@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 - `ui-image`: `alt` and `sizes` inputs
+- `lib-work-list`: optional `meta` per item (dates, role or place), shown next to the number; mapped from `texts.meta`
 
 ### Fixed
 

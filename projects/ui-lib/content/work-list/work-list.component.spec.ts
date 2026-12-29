@@ -8,7 +8,7 @@ describe('WorkListComponent', () => {
     const el = () => fixture.nativeElement as HTMLElement;
     const items = [
         { title: 'arima.com', text: 'Hotel en Formentera', link: { label: 'Ver', url: 'https://arima.test', linkType: LinkType.External }, image: { url: '/a.jpg', alt: '' } },
-        { title: 'cardassar.cat', text: 'Club de fútbol' },
+        { title: 'cardassar.cat', meta: '2025 – 2026', text: 'Club de fútbol' },
     ];
 
     beforeEach(async () => {
@@ -27,6 +27,11 @@ describe('WorkListComponent', () => {
         expect(link.getAttribute('href')).toBe('https://arima.test');
         expect(link.getAttribute('target')).toBe('_blank');
         expect(el().querySelector('h3.work-list__name')?.textContent?.trim()).toBe('cardassar.cat');
+    });
+
+    it('shows the meta line next to the number only when there is one', () => {
+        const metas = [...el().querySelectorAll('.work-list__meta')].map((m) => [...m.children].map((c) => c.textContent?.trim()));
+        expect(metas).toEqual([['01'], ['02', '2025 – 2026']]);
     });
 
     it('keeps the preview hidden from assistive technology', () => {
