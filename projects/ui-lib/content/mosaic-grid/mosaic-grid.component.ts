@@ -21,7 +21,6 @@ export class MosaicGridComponent implements OnInit{
   imageGroups: { row1: UiLibImageI[], row2: UiLibImageI[] }[] = [];
 
   ngOnInit(): void {
-    console.log('MosaicGridComponent initialized with images:', this.images);
     if (!this.images?.length) {
       this.imageGroups = [];
       return;

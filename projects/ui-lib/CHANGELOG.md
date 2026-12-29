@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.43.1] - 2026-12-29
+
+### Fixed
+
+- `lib-mosaic-grid` no longer logs its images to the console on init
+- `lib-showcase-grid`: a long meta label wraps below the title instead of overflowing the card on small screens
+
 ## [0.43.0] - 2026-12-28
 
 ### Added
