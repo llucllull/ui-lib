@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+
+- `ui-image` renders a native `<img>` with a Cloudinary `srcset` (320 to 1920 px) and native lazy loading instead of `<advanced-image>`. Server and browser now render the same markup, so hydration keeps the image instead of creating it again
+
+### Added
+
+- `ui-image`: `alt` and `sizes` inputs
+
+### Fixed
+
+- `ui-image`: images were downloaded twice because the Cloudinary analytics parameter (`?_a=`) differed between server and browser; URLs no longer carry it
+
 ## [0.43.1] - 2026-12-29
 
 ### Fixed

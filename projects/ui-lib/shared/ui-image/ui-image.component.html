@@ -1,8 +1,13 @@
 @if (img) {
-  @if (eager) {
-    <img [src]="img.toURL()" fetchpriority="high" loading="eager" alt=""
-         [attr.width]="width ?? null" [attr.height]="height ?? null" />
-  } @else {
-    <advanced-image [cldImg]="img" [plugins]="plugins"></advanced-image>
-  }
+  <img
+    [src]="src"
+    [attr.srcset]="srcset"
+    [attr.sizes]="sizes"
+    [alt]="alt"
+    [attr.loading]="eager ? 'eager' : 'lazy'"
+    [attr.fetchpriority]="eager ? 'high' : null"
+    decoding="async"
+    [attr.width]="width ?? null"
+    [attr.height]="height ?? null"
+  />
 }
