@@ -16,8 +16,9 @@ describe('editorial content mappers', () => {
     });
 
     it('maps WorkList items with link and preview image', () => {
-        const props = mapWorkList({ texts: { title: 'Work', text: 'Intro' }, items: [{ texts: { title: 'arima.com' }, buttons: [button], multimedia: { image } }] });
+        const props = mapWorkList({ texts: { title: 'Work', text: 'Intro' }, items: [{ texts: { title: 'arima.com', meta: '2023 – 2026' }, buttons: [button], multimedia: { image } }] });
         expect(props.intro).toBe('Intro');
+        expect(props.items[0].meta).toBe('2023 – 2026');
         expect(props.items[0].link.url).toBe('projects/arima');
         expect(props.items[0].image.alt).toBe('A');
         expect(mapWorkList({}).items).toEqual([]);

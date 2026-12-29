@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.44.0] - 2026-12-29
+
+### Added
+
+- `ui-image`: `alt` and `sizes` inputs
+- `lib-work-list`: optional `meta` per item (dates, role or place), shown next to the number; mapped from `texts.meta`
+
+### Changed
+
+- `ui-image` renders a native `<img>` with a Cloudinary `srcset` (320 to 1920 px) and native lazy loading instead of `<advanced-image>`. Server and browser now render the same markup, so hydration keeps the image instead of creating it again
+
+### Fixed
+
+- `ui-image`: images were downloaded twice because the Cloudinary analytics parameter (`?_a=`) differed between server and browser; URLs no longer carry it
+
 ## [0.43.1] - 2026-12-29
 
 ### Fixed
