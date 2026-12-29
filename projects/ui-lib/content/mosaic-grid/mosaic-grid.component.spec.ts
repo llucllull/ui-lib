@@ -26,6 +26,14 @@ describe('MosaicGridComponent', () => {
     component = fixture.componentInstance;
   });
 
+  it('does not write to the console when it starts', () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    component.images = makeImages(5, true);
+    component.ngOnInit();
+    expect(log).not.toHaveBeenCalled();
+    log.mockRestore();
+  });
+
   it('should create', () => {
     fixture.detectChanges();
     expect(component).toBeTruthy();

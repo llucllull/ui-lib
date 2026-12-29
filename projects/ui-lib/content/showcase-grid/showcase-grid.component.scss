@@ -89,9 +89,10 @@
 
   &__info {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0.25rem 1rem;
     margin-top: 1rem;
     padding-top: 0.75rem;
     border-top: 4px solid var(--text-primary);
@@ -123,7 +124,9 @@
   }
 
   &__meta {
-    flex-shrink: 0;
+    // si no cabe junto al título baja a la línea siguiente en vez de salirse de la tarjeta
+    min-width: 0;
+    overflow-wrap: anywhere;
     font-size: 0.85rem;
     color: var(--text-primary-60);
   }
